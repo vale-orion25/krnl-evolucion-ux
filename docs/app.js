@@ -138,8 +138,15 @@
         setTimeout(() => {
           const area = proto.node.querySelector('.ap');
           const title = [...proto.node.querySelectorAll('.ap h3')].find((h) => h.textContent === block.scrollTo);
-          // Al final de la página se ven la tarjeta y «Guardar cambios».
-          if (area && title) area.scrollTop = area.scrollHeight;
+          if (!area || !title) return;
+          // La última tarjeta se muestra al final de la página, junto a «Guardar cambios».
+          const card = title.closest('.ap-card');
+          if (!card.nextElementSibling) {
+            area.scrollTop = area.scrollHeight;
+            return;
+          }
+          const box = area.getBoundingClientRect();
+          area.scrollTop += (card.getBoundingClientRect().top - box.top) / (box.width / area.offsetWidth) - 16;
         }, 120);
       }
       fit();
@@ -163,7 +170,7 @@
         part('Problema', el('p', {}, item.problem)),
         item.improvements
           ? part('Solución', ...item.improvements.map(([name, text]) => el('p', { class: 'improvement' }, el('b', {}, name), text)))
-          : part('Solución', el('ul', {}, item.changes.map((t) => el('li', {}, t)))),
+          : part('Solución', item.solution ? el('p', {}, item.solution) : el('ul', {}, item.changes.map((t) => el('li', {}, t)))),
         part('Beneficio', el('p', { class: 'gain' }, item.gain)),
         item.extras && part('Mejoras complementarias', el('ul', {}, item.extras.map(([name, text, pr]) => el('li', {}, el('b', {}, name), `: ${text} `, pr && prLink(pr))))),
         item.note && el('p', { class: 'limit' }, item.note)),
