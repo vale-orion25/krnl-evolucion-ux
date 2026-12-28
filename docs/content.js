@@ -1,0 +1,94 @@
+/* Contenido de la presentación. Las imágenes son capturas de la demo, con datos ficticios. */
+const shot = (name, alt) => ({ src: `assets/${name}.jpg`, alt });
+/* «Antes» es una captura; «Después» es un prototipo que se puede usar. */
+const live = (capture, caption, proto) => ({ type: 'live', before: capture && shot(capture, `Antes: ${caption}`), beforeCaption: caption, ...proto });
+const pick = (label, key, options) => ({ label, key, options: options.map(([value, text]) => ({ value, label: text })) });
+window.SHOWCASE_CONTENT = [
+  {
+    id: 'chat',
+    tab: 'Chat y respuestas',
+    title: 'Legibilidad de las respuestas',
+    problem: 'Las respuestas largas costaban de leer: títulos desproporcionados, listas sin viñetas y mucho espacio ocupado por elementos secundarios.',
+    blocks: [live('chat-antes-light', 'Jerarquía irregular y listas sin viñetas', {
+      initial: {}, hint: 'Desplázate por la respuesta, usa el menú «+» o escribe un mensaje.',
+    })],
+    changes: ['Títulos, listas y tablas con una jerarquía clara', 'La respuesta, la cabecera y la caja de escritura alineadas', 'Las acciones quedan fuera de la respuesta'],
+    value: 'La respuesta es el producto. Si se entiende rápido, la persona decide antes y confía más en lo que lee.',
+  },
+  {
+    id: 'navegacion',
+    tab: 'Navegación del chat',
+    title: 'Navegación en conversaciones',
+    problem: 'Al conversar había dos menús a la vez y la barra superior ocupaba alto de lectura. El cambio es exclusivo del Chat, en pantallas grandes.',
+    blocks: [
+      live('nav-antes-conversacion', 'Menú superior y menú lateral', {
+        initial: { nav: 'integrated', atEnd: true },
+        controls: [pick('Navegación', 'nav', [['integrated', 'Integrada'], ['classic', 'Clásica']])],
+        hint: 'Con el menú cerrado, pasa el cursor por encima o usa su botón para abrirlo.',
+      }),
+    ],
+    changes: ['Solo en el Chat, los accesos superiores pasan al menú lateral', 'Dashboard, Workspace, Administración, Mi cuenta, Buscar, Kerns, Canvas, Tareas y flujos se navegan como siempre', 'Quien prefiera la navegación clásica la conserva también en el Chat'],
+    value: 'Se gana espacio donde más se lee y escribe, sin obligar a nadie a cambiar de hábito ni a reaprender el resto de KRNL.',
+  },
+  {
+    id: 'composer',
+    tab: 'Composer',
+    title: 'Simplificación del composer',
+    problem: 'La caja de escritura reunía demasiados controles que competían con el mensaje.',
+    blocks: [live('inicio-antes', 'Varios controles compiten con el mensaje', {
+      initial: { view: 'home' }, controls: [pick('Pantalla', 'view', [['home', 'Inicio'], ['conversation', 'Conversación']])],
+      hint: 'Escribe varias líneas (Mayús + Enter), abre «+» y envía el mensaje.',
+    })],
+    changes: ['Un botón «+» reúne adjuntos, herramientas y conexiones', 'El agente o modelo se muestra en una sola línea', 'La caja crece a medida que se escribe'],
+    value: 'Menos opciones a la vista significa menos dudas. Todo sigue disponible, pero aparece cuando se necesita.',
+  },
+  {
+    id: 'inicio',
+    tab: 'Inicio sin chips',
+    title: 'Pantalla de inicio sin sugerencias',
+    problem: 'Las sugerencias bajo la caja de escritura distraían de lo principal: hacer la propia pregunta.',
+    blocks: [live('inicio-antes', 'Sugerencias que compiten y menú recogido', {
+      initial: { view: 'home' }, controls: [pick('Pantalla', 'view', [['home', 'Inicio'], ['conversation', 'Conversación']])],
+      hint: 'Escribe y envía: la conversación se abre y el menú se recoge.',
+    })],
+    changes: ['Sin sugerencias bajo la caja de escritura', 'El menú se abre en el inicio, donde se navega', 'El menú se recoge al conversar, donde se necesita espacio'],
+    value: 'El primer segundo en el producto queda claro: aquí se pregunta. El menú acompaña según el momento.',
+  },
+  {
+    id: 'apariencia',
+    tab: 'Apariencia, cromática y accesibilidad',
+    title: 'Apariencia, cromática y accesibilidad',
+    problem: 'Las opciones visuales eran listas desplegables dentro de Preferencias, sin forma de anticipar el efecto.',
+    blocks: [live(null, '', {
+      initial: { screen: 'appearance' },
+      hint: 'Cambia cualquier opción: se refleja en la vista previa. «Guardar cambios» la aplica; «Cancelar» la descarta. La navegación elegida afecta solo a las conversaciones.',
+    })],
+    changes: ['Una sección propia para la apariencia', 'La vista previa muestra el chat tal como quedará', 'Los cambios se aplican solo al guardar'],
+    value: 'Probar deja de ser un riesgo. La persona decide con lo que ve, no con lo que imagina.',
+  },
+  {
+    id: 'burbujas',
+    tab: 'Color de burbujas',
+    title: 'Color de los mensajes propios',
+    problem: 'El color de los mensajes propios era fijo e intenso, y competía con la respuesta.',
+    blocks: [live(null, '', {
+      initial: { screen: 'appearance' }, scrollTo: 'Color de tus burbujas',
+      hint: 'Elige un color o escribe un código HEX. «Guardar cambios» lo aplica, «Cancelar» lo descarta y «Restablecer» vuelve al color de la marca.',
+    })],
+    changes: ['Un color inicial más suave', 'Colores sugeridos o uno propio', 'El texto se mantiene legible con cualquier color'],
+    value: 'Una personalización pequeña hace que la herramienta se sienta propia, sin dejar que se vuelva ilegible.',
+  },
+];
+
+/* Explicación breve de cada iniciativa (columna izquierda). */
+const EXPLAIN = {
+  chat: {"problem": "Las respuestas largas cuestan de leer: títulos desproporcionados, listas sin viñetas y acciones que compiten con el texto.", "changes": ["Jerarquía clara en títulos, listas y tablas", "Cabecera, respuesta y caja de escritura alineadas", "Acciones fuera de la respuesta"], "gain": "Encuentra lo importante más rápido.", "note": null},
+  composer: {"problem": "La caja de escritura muestra muchos controles a la vez, que compiten con el mensaje.", "changes": ["Un botón «+» reúne adjuntos, herramientas y conexiones", "Agente o modelo en una sola línea", "La caja crece mientras se escribe"], "gain": "Escribe con menos distracciones, sin perder opciones.", "note": null},
+  inicio: {"problem": "Las sugerencias bajo la caja distraen de lo principal: hacer la propia pregunta.", "changes": ["Sin sugerencias bajo la caja", "Menú abierto en el inicio", "Menú recogido al conversar"], "gain": "Sabe de inmediato qué hacer y gana espacio al conversar.", "note": null},
+  navegacion: {"problem": "Al conversar, dos menús ocupan espacio de lectura.", "changes": ["«Integrada»: en la conversación, un solo menú a la izquierda", "«Clásica»: barra superior y menú lateral, como hoy", "El inicio del chat no cambia"], "gain": "Más espacio para leer, y cada persona elige.", "note": "La elección se guarda en este navegador. Solo en computador."},
+  apariencia: {"problem": "Las opciones visuales no muestran su efecto antes de aplicarlas, no permiten elegir la gama de colores y no hay un contraste intermedio.", "improvements": [["Apariencia", "Configuración propia, con vista previa del chat en tiempo real y aplicación al guardar."], ["Cromática", "Catorce paletas para fondos, menús y líneas, y tres estilos de menú lateral."], ["Accesibilidad", "Tres niveles de contraste: Normal, Reforzado y Alto."]], "gain": "Ajusta KRNL a su gusto y a su vista, y ve el resultado antes de decidir.", "note": "La paleta, «Diferenciado» y «Reforzado» duran solo en la pestaña.", "extras": [["Carga sin destello", "El tema elegido se aplica desde el primer instante."], ["Página sin rebote", "Con ratón o trackpad se detiene al llegar al final. En el teléfono no cambia.", 832]]},
+  burbujas: {"problem": "El color de los mensajes propios es fijo e intenso y compite con la respuesta.", "changes": ["Color inicial más suave", "Colores sugeridos o uno propio", "El texto se ajusta para seguir legible"], "gain": "Distingue sus mensajes con un color cómodo.", "note": "El color se guarda solo en el navegador."},
+};
+const PRS = { chat: [813], composer: [815], inicio: [817], apariencia: [820, 824], burbujas: [820] };
+window.SHOWCASE_CONTENT.forEach((item) => (item.prs = PRS[item.id] || []));
+window.SHOWCASE_CONTENT.forEach((item) => Object.assign(item, EXPLAIN[item.id]));
