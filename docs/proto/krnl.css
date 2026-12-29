@@ -240,3 +240,18 @@ button.on > .thumb-split > .thumb { border-color: var(--brand, #d4009a); }
 .ap-options.pal .thumb .c b:nth-child(3) { width: 24px; }
 .ap-options.pal .thumb-split { width: 112px; }
 .ap-options.pal > button { font-size: 12.5px; white-space: nowrap; }
+
+/* Composer actual, sin cambios (inicio sin chips) */
+.current { width: 100%; margin-top: 28px; }
+.home .current .composer { margin-top: 0; text-align: left; }
+.current .composer textarea { margin-bottom: 22px; }
+.current .composer-row { gap: 10px; }
+.current .ib:disabled { opacity: .5; }
+.current .plane { background: color-mix(in srgb, var(--text) 6%, transparent); border-radius: 8px; width: 36px; height: 36px; display: inline-grid; place-items: center; }
+.current .tools { position: relative; display: inline-flex; }
+.current .tools em { position: absolute; top: -10px; right: -10px; min-width: 16px; border-radius: 999px; background: var(--neutral); color: var(--sec); font: 600 11px/16px Inter, system-ui, sans-serif; text-align: center; }
+.current .selector.two { height: 36px; }
+.current .selector.two > span:not(.ic) { display: flex; flex-direction: column; line-height: 14px; text-align: left; }
+.current .selector.two b { font-size: 14px; line-height: 16px; }
+.current .selector.two small { margin-left: 0; font-size: 11px; }
+.home .current .hint { margin: 8px 0 0; font-size: 11px; color: var(--sec); }

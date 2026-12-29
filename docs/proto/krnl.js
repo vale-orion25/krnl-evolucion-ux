@@ -248,6 +248,25 @@
     return box;
   };
 
+  /* Composer actual (v2026.12.4), para las propuestas que no lo cambian. */
+  const glyph = (body) =>
+    el('span', { class: 'ic', style: 'width:18px;height:18px', html: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${body}</svg>` });
+  const currentComposer = () => {
+    const area = el('textarea', { rows: 1, placeholder: 'Escribe tu mensaje...', 'aria-label': 'Mensaje' });
+    return el('div', { class: 'current' },
+      el('div', { class: 'composer' }, area,
+        el('div', { class: 'composer-row' },
+          btn('Adjuntar archivo', 'ib', icon('clip', 18)),
+          el('span', { class: 'tools' }, btn('Herramientas', 'ib', glyph('<path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/>')), el('em', {}, '2')),
+          el('span', { class: 'selector two' }, icon('openai'), el('span', {}, el('b', {}, 'GPT-4o (demo)'), el('small', {}, 'OpenAI')), icon('chevron', 12)),
+          el('span', { class: 'spacer' }),
+          btn('Ampliar', 'ib', glyph('<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>')),
+          btn('Mejorar prompt', 'ib', icon('enhance', 18)),
+          btn('Iniciar grabación de voz', 'ib', icon('mic', 18)),
+          btn('Enviar', 'ib plane', glyph('<path d="M4 11.5 20 4l-6 16-3-6.5z"/>'), null, { disabled: true }))),
+      el('p', { class: 'hint' }, 'Presiona Enter para enviar · Shift+Enter para nueva línea'));
+  };
+
   const actions = () => el('div', { class: 'actions' }, btn('Copiar respuesta', 'ib s', icon('copy', 15)), btn('Escuchar respuesta', 'ib s', icon('volume', 15)), btn('Compartir conversación', 'ib s', icon('share', 15)));
   const userBubble = (text) => el('div', { class: 'user' }, text);
 
@@ -276,7 +295,7 @@
 
   const home = (state, ctx) =>
     el('div', { class: 'home' }, el('div', { class: 'glow' }), el('p', { class: 'hello' }, 'Hola, Alex'),
-      el('h2', {}, '¿Qué necesitas resolver hoy?'), el('p', {}, 'Haz preguntas, explora temas y consulta información en la web con este modelo.'), composer(state, ctx));
+      el('h2', {}, '¿Qué necesitas resolver hoy?'), el('p', {}, 'Haz preguntas, explora temas y consulta información en la web con este modelo.'), state.current ? currentComposer() : composer(state, ctx));
 
   /* ---------- Lienzo de 1440 × 900 ---------- */
   function create(initial = {}, options = {}) {

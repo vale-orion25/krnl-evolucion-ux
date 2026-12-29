@@ -47,12 +47,12 @@ window.SHOWCASE_CONTENT = [
     tab: 'Inicio sin chips',
     title: 'Pantalla de inicio sin sugerencias',
     problem: 'Las sugerencias bajo la caja de escritura distraían de lo principal: hacer la propia pregunta.',
-    blocks: [live('inicio-antes', 'Sugerencias que compiten y menú recogido', {
-      initial: { view: 'home' }, controls: [pick('Pantalla', 'view', [['home', 'Inicio'], ['conversation', 'Conversación']])],
-      hint: 'Escribe y envía: la conversación se abre y el menú se recoge.',
+    blocks: [live('inicio-antes', 'Sugerencias bajo la caja de escritura', {
+      initial: { view: 'home', current: true },
+      hint: 'Único cambio: se quitan las sugerencias. La caja de escritura y el menú lateral siguen como hoy.',
     })],
-    changes: ['Sin sugerencias bajo la caja de escritura', 'El menú se abre en el inicio, donde se navega', 'El menú se recoge al conversar, donde se necesita espacio'],
-    value: 'El primer segundo en el producto queda claro: aquí se pregunta. El menú acompaña según el momento.',
+    changes: ['Sin sugerencias bajo la caja de escritura', 'Saludo, título y caja quedan centrados', 'La caja de escritura y el menú lateral no cambian'],
+    value: 'El primer segundo en el producto queda claro: aquí se pregunta.',
   },
   {
     id: 'apariencia',
@@ -84,7 +84,7 @@ window.SHOWCASE_CONTENT = [
 const EXPLAIN = {
   chat: {"problem": "Las respuestas largas cuestan de leer: títulos desproporcionados, listas sin viñetas y acciones que compiten con el texto.", "changes": ["Jerarquía clara en títulos, listas y tablas", "Cabecera, respuesta y caja de escritura alineadas", "Acciones fuera de la respuesta"], "gain": "Encuentra lo importante más rápido.", "note": null},
   composer: {"problem": "La caja de escritura muestra muchos controles a la vez, que compiten con el mensaje.", "changes": ["Un botón «+» reúne adjuntos, herramientas y conexiones", "Agente o modelo en una sola línea", "La caja crece mientras se escribe"], "gain": "Escribe con menos distracciones, sin perder opciones.", "note": null},
-  inicio: {"problem": "Las sugerencias bajo la caja distraen de lo principal: hacer la propia pregunta.", "changes": ["Sin sugerencias bajo la caja", "Menú abierto en el inicio", "Menú recogido al conversar"], "gain": "Sabe de inmediato qué hacer y gana espacio al conversar.", "note": null},
+  inicio: {"problem": "Las sugerencias bajo la caja distraen de lo principal: hacer la propia pregunta.", "changes": ["Sin sugerencias bajo la caja", "Caja de escritura y menú lateral como hoy"], "gain": "Sabe de inmediato qué hacer.", "note": "Propuesta futura de navegación, fuera del PR #817: abrir y cerrar el menú lateral automáticamente, como preferencia opcional y desactivada por defecto."},
   navegacion: {"problem": "Los elementos de navegación reducen el espacio disponible para leer las conversaciones.", "solution": "Ofrecer dos estilos de navegación, según la preferencia de cada usuario: clásica e integrada.", "gain": "Cada persona puede elegir cómo navegar y aprovechar mejor el espacio de lectura.", "note": "La navegación integrada es opcional y aplica exclusivamente a conversaciones activas. No afecta al inicio ni al resto de KRNL. La elección se guarda en este navegador. Solo en computador."},
   apariencia: {"problem": "Las opciones visuales no muestran su efecto antes de aplicarlas, y las paletas genéricas no respetan la identidad de cada empresa.", "improvements": [["Identidad corporativa", "Logo y colores de la organización, solo en lectura, y tres paletas derivadas de ellos: Predeterminada, Suave y Pastel."], ["Una sola tarjeta", "«Personalización de colores» reúne la paleta de la interfaz y el color de las burbujas, que se eligen por separado."], ["Opciones conocidas", "Tema (Claro, Oscuro y Sistema), Estilo del menú (Integrado y Contrastado) y Contraste (Normal y Alto, en tema claro) se conservan."], ["Tras el feedback del equipo", "Se retiran las paletas genéricas y las opciones «Diferenciado» y «Reforzado»."], ["Navegación del chat", "Se mantiene: Clásica o Integrada, solo en conversaciones. Todavía no tiene PR."]], "gain": "Personaliza KRNL sin perder la identidad de su empresa y ve el resultado antes de decidir.", "note": "La paleta y el color de burbuja se guardan solo en este navegador. Esta versión aún no está integrada en los PR enlazados.", "extras": [["Carga sin destello", "El tema elegido se aplica desde el primer instante."], ["Página sin rebote", "Con ratón o trackpad se detiene al llegar al final. En el teléfono no cambia.", 832]]},
   burbujas: {"problem": "El color de los mensajes propios es fijo e intenso y no sigue la identidad de cada empresa.", "changes": ["Cinco tonos derivados del color corporativo y un gris neutro", "«Corporativo» de inicio y «Restablecer»", "El texto se mantiene legible y se refuerza con «Alto»"], "gain": "Distingue sus mensajes con un color propio de su empresa.", "note": "El color se guarda solo en el navegador. Las seis opciones reemplazan al selector libre de colores y aún no están en el PR enlazado."},
