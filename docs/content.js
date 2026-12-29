@@ -92,10 +92,10 @@ const EXPLAIN = {
 const PRS = { chat: [813], composer: [815], inicio: [817], apariencia: [839], burbujas: [839] };
 window.SHOWCASE_CONTENT.forEach((item) => (item.prs = PRS[item.id] || []));
 
-/* Título de cada PR e Issue en GitHub, sin el prefijo «UX/UI — ». */
+/* Nombre de cada PR, sin el prefijo de GitHub (feat(ux), fix(ux)). */
 window.SHOWCASE_TITLES = {
   813: 'Mejoras visuales del chat y sus respuestas',
-  815: 'Rediseño del Composer',
+  815: 'Rediseño del composer',
   817: 'Simplificación de la pantalla de inicio del chat',
   832: 'Corrección del rebote vertical',
   839: 'Apariencia y personalización de colores',
