@@ -60,7 +60,7 @@
 
   const fresh = () => ({
     pick: { kind: 'model', id: 'gpt4o' }, draft: '', files: [], tools: { web: true, past: false },
-    conns: CONNECTIONS.map((c) => ({ ...c })), favorites: new Set(), seq: 0,
+    conns: CONNECTIONS.map((c) => ({ ...c })), favorites: new Set(), seq: 0, drive: 'unlinked', fromDrive: new Set(),
   });
 
   window.KRNL_COMPOSER815 = (state, ctx, { el, icon, btn }) => {
@@ -167,7 +167,7 @@
     const drawFiles = () => {
       files.hidden = !s.files.length;
       files.replaceChildren(...s.files.map((name, i) =>
-        el('span', { class: 'x-file' }, ic('clip', 14), name, btn(`Quitar ${name}`, 'x-x', ic('close', 12), () => {
+        el('span', { class: 'x-file' }, ic(s.fromDrive.has(name) ? 'drive' : 'clip', 14), name, btn(`Quitar ${name}`, 'x-x', ic('close', 12), () => {
           s.files.splice(i, 1);
           drawFiles();
         }))));
@@ -341,20 +341,33 @@
       layer.querySelector('button').focus({ preventScroll: true });
     };
     const driveDialog = () => {
-      openLayer('x-dim', dialog('Conecta Google Drive', 'Para añadir archivos desde Drive, primero conecta tu cuenta de Google Drive en Conectores.', [
-        el('button', { type: 'button', class: 'x-plain', onclick: () => closeLayer() }, 'Cancelar'),
-        el('button', { type: 'button', class: 'x-primary', onclick: () => {
+      if (s.drive === 'linked') {
+        const pick = (name) => el('button', { type: 'button', class: 'x-plain', onclick: () => {
           closeLayer();
-          attach('Documento de Drive (demo #)');
-        } }, 'Conectar Drive'),
-      ]), plus);
-      layer.querySelector('.x-primary').focus({ preventScroll: true });
+          s.fromDrive.add(name);
+          attach(name);
+        } }, ic('drive', 16), name);
+        openLayer('x-dim', dialog('Selector de Google Drive', 'Representación: en el producto se abre aquí el selector de Google con tus archivos.', [
+          pick('Plan de trabajo (demo).gdoc'),
+          pick('Presupuesto (demo).xlsx'),
+          el('button', { type: 'button', class: 'x-plain', onclick: () => closeLayer() }, 'Cancelar'),
+        ]), plus);
+        layer.querySelector('.x-dialog').classList.add('x-picker');
+      } else {
+        openLayer('x-dim', dialog('Conecta Google Drive', 'Para añadir archivos desde Drive, primero conecta tu cuenta de Google Drive en Conectores.', [
+          el('button', { type: 'button', class: 'x-plain', onclick: () => closeLayer() }, 'Cancelar'),
+          el('button', { type: 'button', class: 'x-primary', onclick: () =>
+            notice('Conectores', 'En el producto se abre Conectores, en la tarjeta de Google Drive, para vincular la cuenta.', plus) }, 'Conectar Drive'),
+        ]), plus);
+      }
+      layer.querySelector('.x-dialog button').focus({ preventScroll: true });
     };
 
     /* ---------- Selector y modal ---------- */
     const selector = el('button', { type: 'button', class: 'x-selector', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', onclick: () => openPicker() });
     const drawSelector = () => {
       const c = current();
+      plus.hidden = s.pick.kind === 'orchestrator';
       const kind = isAgent() ? 'Agente' : 'Modelo';
       const mark = s.pick.kind === 'agent' ? agentAvatar(c, 16) : s.pick.kind === 'orchestrator' ? ic('agent', 16) : logo(c.mark, 16);
       selector.replaceChildren(mark, el('b', {}, c.name), el('small', {}, `· ${kind}`), ic('chevron', 12));
@@ -515,6 +528,17 @@
     const box = el('div', { class: 'x815 x-composer' },
       files, area,
       el('div', { class: 'x-actions' }, plus, selector, el('span', { class: 'spacer' }), enhance, mic, send));
+    const scenario = el('div', { class: 'x-scen', role: 'group', 'aria-label': 'Escenario de demostración: cuenta de Google Drive' });
+    const drawScenario = () => scenario.replaceChildren(
+      el('span', {}, 'Escenario demo · Google Drive'),
+      ...[['unlinked', 'Sin vincular'], ['linked', 'Vinculado']].map(([id, label]) =>
+        el('button', { type: 'button', 'data-drive': id, 'aria-pressed': String(s.drive === id), onclick: () => {
+          s.drive = id;
+          drawScenario();
+          scenario.querySelector(`[data-drive='${id}']`).focus({ preventScroll: true });
+        } }, label)));
+    drawScenario();
+    box.append(scenario);
     drawSelector();
     drawFiles();
     plus.title = plusLabel();

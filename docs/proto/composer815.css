@@ -192,3 +192,12 @@
 .x815 em.s-borrador { background: rgb(107 122 146 / 16%); color: #4a5568; }
 .x815 em.s-qa { background: rgb(37 99 235 / 16%); color: #1d4ed8; }
 .x815 em.s-pendiente { background: rgb(202 138 4 / 16%); color: #a16207; }
+
+/* Control de la presentación: elige el estado de la cuenta de Drive. No es parte del producto. */
+.x-scen { position: absolute; right: 0; bottom: calc(100% + 8px); display: flex; align-items: center; gap: 6px; padding: 4px 6px 4px 10px; border: 1px dashed #c3cad8; border-radius: 8px; background: #fff; font-size: 11px; line-height: 16px; color: #6b7280; }
+.k .x-scen button { height: 22px; padding: 0 8px; border-radius: 6px; font-size: 11px; font-weight: 500; color: #4a5568; }
+.k .x-scen button[aria-pressed='true'] { background: #eff1f6; color: #111827; }
+.x-actions .round[hidden] { display: none; }
+.x-dialog.x-picker > div { flex-direction: column; align-items: stretch; }
+.k .x-picker .x-plain { display: flex; align-items: center; gap: 8px; }
+.x-picker .ic { display: inline-block; flex: none; }
