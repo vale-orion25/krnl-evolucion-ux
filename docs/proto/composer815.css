@@ -134,3 +134,18 @@
 .x-or::after { content: ''; flex: 1; height: 1px; background: var(--divider); }
 
 @media (prefers-reduced-motion: reduce) { .x-switch i { transition: none; } .k .x815 .busy { animation: none; } }
+
+/* Menú «+»: dos secciones plegables y el fallo explicado en un tooltip. */
+.k .x-sect { padding-block: 6px; }
+.x-sect .x-text { display: block; flex: 1; min-width: 0; }
+.x-sect .x-text b { display: block; font-size: 13px; line-height: 16px; font-weight: 500; }
+.x-sect .x-text small { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; margin: 0; font-size: 12px; line-height: 16px; font-weight: 400; color: #6b7280; }
+.x-sect .x-status { margin: 0; }
+.x-chev { display: inline-flex; color: #6b7280; transform: rotate(-90deg); }
+.x-sect[aria-expanded='true'] .x-chev { transform: none; }
+.x-tipwrap { position: relative; display: inline-block; }
+.k .x-why { min-height: 24px; margin: -2px 0 -2px; border-radius: 4px; cursor: help; }
+.x-why em { display: inline-grid; place-items: center; width: 13px; height: 13px; border-radius: 50%; background: #6b7280; color: #fff; font-size: 9px; font-style: normal; font-weight: 700; }
+.x-tip { position: absolute; left: 0; top: 100%; z-index: 3; width: 210px; padding: 6px 8px; border-radius: 6px; background: #1f2937; color: #fff; font-size: 11px; line-height: 15px; visibility: hidden; }
+.x-why:hover + .x-tip, .x-why:focus + .x-tip { visibility: visible; }
+.x815 button:focus-visible { outline: 2px solid #ec407a; outline-offset: -2px; }

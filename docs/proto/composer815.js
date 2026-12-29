@@ -201,13 +201,29 @@
     };
 
     /* ---------- Menú «+» ---------- */
-    const activeCount = () => Object.values(s.tools).filter(Boolean).length + (isAgent() ? 0 : s.conns.filter((c) => c.on).length);
+    const toolCount = () => Object.values(s.tools).filter(Boolean).length;
+    const connCount = () => {
+      const on = (status) => s.conns.filter((c) => c.on && status.includes(c.status)).length;
+      return { active: on(['ok', 'linked', 'unknown']), pending: on(['oauth']), failed: s.conns.filter((c) => c.status === 'fail').length };
+    };
+    const many = (n) => (n === 1 ? 'activa' : 'activas');
+    const toolsSummary = () => (toolCount() ? `${toolCount()} ${many(toolCount())}` : 'Ninguna activa');
+    const connSummary = () => {
+      const { active, pending, failed } = connCount();
+      return [
+        el('span', {}, active ? `${active} ${many(active)}` : 'Ninguna activa'),
+        pending > 0 && el('span', {}, `${pending} sin conectar`),
+        failed > 0 && el('span', { class: 'x-status fail' }, el('i'), `${failed} con fallo`),
+      ].filter(Boolean);
+    };
+    const activeCount = () => toolCount() + (isAgent() ? 0 : connCount().active);
     const plusLabel = () => (activeCount() ? `Añadir archivos y herramientas (${activeCount()} activas)` : 'Añadir archivos y herramientas');
     const plus = btn('Añadir archivos y herramientas', 'round plus', ic('plus'), () => openMenu(), { 'aria-haspopup': 'menu', 'aria-expanded': 'false' });
     const toggle = (label, checked, onclick, disabled, title) =>
       btn(label, 'x-switch', el('i'), onclick, { role: 'switch', 'aria-checked': String(checked), disabled, title: title || label });
 
     const menu = el('div', { class: 'x-menu', role: 'menu', 'aria-label': 'Añadir archivos y herramientas' });
+    const open = { tools: false, conns: false };
     const drawMenu = () => {
       const top = menu.querySelector('.x-scroll')?.scrollTop || 0;
       const readOnly = isAgent();
@@ -232,8 +248,13 @@
           el('span', { class: 'x-plate' }, ic(blocked ? 'warn' : 'plug', 15)),
           el('span', { class: 'x-text' },
             el('b', { class: 'one' }, c.name),
-            el('span', { class: `x-status ${tone}` }, el('i'), text),
-            reason && el('small', {}, reason),
+            blocked
+              ? el('span', { class: 'x-tipwrap' },
+                el('button', { type: 'button', class: `x-status x-why ${tone}`, 'aria-label': `Fallo de conectividad · ${c.name}`, 'aria-describedby': `x-why-${c.id}`,
+                  onclick: (e) => e.currentTarget.focus() }, el('i'), text, el('em', { 'aria-hidden': 'true' }, 'i')),
+                el('span', { class: 'x-tip', role: 'tooltip', id: `x-why-${c.id}` }, reason))
+              : el('span', { class: `x-status ${tone}` }, el('i'), text),
+            !blocked && reason && el('small', {}, reason),
             c.status === 'oauth' && el('button', { type: 'button', class: 'x-connect', onclick: () => {
               c.status = 'linked';
               drawMenu();
@@ -257,38 +278,53 @@
       const item = (mark, label, onclick) =>
         el('button', { type: 'button', class: 'x-item', role: 'menuitem', onclick, disabled: full }, mark, label);
 
+      const section = (key, mark, title, summary, body) => [
+        el('button', { type: 'button', class: 'x-item x-sect', role: 'menuitem', 'data-sect': key, 'aria-expanded': String(!!open[key]), onclick: () => {
+          open[key] = !open[key];
+          drawMenu();
+          place();
+          menu.querySelector(`[data-sect='${key}']`).focus({ preventScroll: true });
+        } }, ic(mark), el('span', { class: 'x-text' }, el('b', {}, title), el('small', {}, summary)), el('span', { class: 'x-chev' }, icon('chevron', 14))),
+        open[key] && el('div', { class: 'x-body' }, body),
+      ];
+
       menu.replaceChildren(
         el('div', { class: 'x-attach' },
           item(ic('clip'), 'Adjuntar archivos', () => {
             closeLayer();
             attach('Informe-demo-#.pdf');
           }),
-          !isAgent() && item(ic('drive'), 'Añadir desde Drive', () => driveDialog())),
-        el('div', { class: 'x-head' }, el('b', {}, 'Herramientas'), activeCount() > 0 && el('span', { class: 'x-count' }, String(activeCount()))),
+          !isAgent() && item(ic('drive'), 'Añadir desde Google Drive', () => driveDialog())),
         el('div', { class: 'x-scroll' },
-          readOnly && !tools.length && el('p', { class: 'x-empty' }, 'Este agente no tiene herramientas activas.'),
-          ...groups.flatMap((g) => [el('p', { class: 'x-group' }, g), ...tools.filter((t) => t.group === g).map(toolRow)]),
-          ...(readOnly ? [] : [
-            el('p', { class: 'x-group' }, 'Mis conexiones'),
+          ...section('tools', 'skills', 'Herramientas', toolsSummary(), [
+            !tools.length && el('p', { class: 'x-empty' }, 'Este agente no tiene herramientas activas.'),
+            ...groups.flatMap((g) => [el('p', { class: 'x-group' }, g), ...tools.filter((t) => t.group === g).map(toolRow)]),
+          ].filter(Boolean)),
+          ...(readOnly ? [] : section('conns', 'plug', 'Conexiones', connSummary(), [
             ...s.conns.map(connRow),
             el('button', { type: 'button', class: 'x-row x-new', onclick: () => notice('Nueva conexión', 'En el producto se abre el catálogo de conexiones.', plus) },
               el('span', { class: 'x-plate' }, ic('add', 15)), 'Nueva conexión'),
-          ])),
+          ]))),
         el('p', { class: 'x-foot' }, readOnly ? 'El agente define estas herramientas; se usan automáticamente cuando hacen falta.'
           : 'El asistente usa automáticamente las herramientas activas cuando las necesita.'));
       menu.querySelector('.x-scroll').scrollTop = top;
       plus.title = plusLabel();
       plus.setAttribute('aria-label', plusLabel());
     };
-    const openMenu = () => {
-      openLayer('x-clear', menu, plus);
-      drawMenu();
+    const place = () => {
       // Se abre desde el botón y sube lo necesario para no salirse de la pantalla.
       const c = canvas().getBoundingClientRect();
       const p = plus.getBoundingClientRect();
       const k = c.width / canvas().offsetWidth;
       menu.style.left = `${(p.left - c.left) / k}px`;
       menu.style.top = `${Math.max(16, Math.min((p.top - c.top) / k, canvas().offsetHeight - menu.offsetHeight - 16))}px`;
+    };
+    const openMenu = () => {
+      open.tools = false;
+      open.conns = false;
+      openLayer('x-clear', menu, plus);
+      drawMenu();
+      place();
       menu.querySelector('button')?.focus({ preventScroll: true });
     };
 
