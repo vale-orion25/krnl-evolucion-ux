@@ -222,7 +222,7 @@
       ].filter(Boolean);
     };
     const activeCount = () => toolCount() + (isAgent() ? 0 : connCount().active);
-    const plusLabel = () => (activeCount() ? `Añadir archivos y herramientas (${activeCount()} activas)` : 'Añadir archivos y herramientas');
+    const plusLabel = () => (activeCount() ? `Añadir archivos y herramientas (${activeCount()} ${many(activeCount())})` : 'Añadir archivos y herramientas');
     const plus = btn('Añadir archivos y herramientas', 'round plus', ic('plus'), () => openMenu(), { 'aria-haspopup': 'menu', 'aria-expanded': 'false' });
     const toggle = (label, checked, onclick, disabled, title) =>
       btn(label, 'x-switch', el('i'), onclick, { role: 'switch', 'aria-checked': String(checked), disabled, title: title || label });
