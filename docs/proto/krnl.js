@@ -183,6 +183,8 @@
   ];
 
   const composer = (state, ctx) => {
+    // La sección «Composer» usa la versión del #815 (composer815.js); el resto no cambia.
+    if (state.v815) return window.KRNL_COMPOSER815(state, ctx, { el, icon, btn });
     const menu = el('div', { class: 'menu', hidden: true, role: 'menu' });
     const veil = el('div', { class: 'veil', hidden: true, onclick: () => toggleMenu(false) });
     const toggleMenu = (open) => {
@@ -305,6 +307,7 @@
     const host = el('div', { class: `k-host ${options.preview ? 'is-preview' : ''}` }, canvas);
     const ctx = {
       preview: options.preview,
+      rerender: () => render(),
       connections: CONNECTIONS.map((c) => ({ ...c })),
       sent: [],
       open: false,
