@@ -149,3 +149,43 @@
 .x-tip { position: absolute; left: 0; top: 100%; z-index: 3; width: 210px; padding: 6px 8px; border-radius: 6px; background: #1f2937; color: #fff; font-size: 11px; line-height: 15px; visibility: hidden; }
 .x-why:hover + .x-tip, .x-why:focus + .x-tip { visibility: visible; }
 .x815 button:focus-visible { outline: 2px solid #ec407a; outline-offset: -2px; }
+
+/* Medidas tomadas del composer aprobado. */
+.x815 .ic svg { display: block; width: 100%; height: 100%; }
+.x-av { line-height: 0; }
+.x-mark, .x815 .ic-openai { color: #111827; }
+.k .x-actions .round { width: 36px; height: 36px; }
+.k .x-actions .round:not(.plus):not(.send):not(.rec):not(.stop) { color: rgb(107 122 146 / 80%); }
+.k .x-actions .round.send { background: #d4009a; color: #fff; }
+.k .x-actions .round.send:disabled { background: rgb(212 0 154 / 12%); color: rgb(212 0 154 / 50%); }
+.k .x-actions .round.send.stop { background: #d32f2f; }
+.x-selector small { font-weight: 400; line-height: 16px; }
+
+.x-attach { margin-bottom: 4px; padding-bottom: 8px; }
+.k .x-attach .x-item { min-height: 0; padding: 6px 10px; border-radius: 6px; line-height: 16px; color: #111827; }
+.x-attach .x-item + .x-item { margin-top: 4px; }
+.k .x-attach .x-item:focus { background: rgb(107 122 146 / 24%); }
+.k .x-item .ic { color: #9ca3af; }
+.k .x-item.x-sect { min-height: 44px; padding: 6px 10px; border-radius: 6px; color: #111827; }
+.k .x-item .x-chev .ic { color: #6b7280; }
+.x-chev { transform: none; }
+.k .x-group { font-size: 10.31px; line-height: 15px; letter-spacing: 1.03px; }
+.x-text > b { color: #111827; }
+.x-acts { min-width: 0; }
+.k .x-ib { width: 24px; height: 24px; }
+.k .x-switch { width: 40px; height: 24px; border-radius: 0; background: none; }
+.k .x-switch::before { content: ''; position: absolute; left: 7px; top: 4px; width: 26px; height: 16px; border-radius: 8px; background: rgb(107 122 146 / 48%); }
+.k .x-switch[aria-checked='true'] { background: none; }
+.k .x-switch[aria-checked='true']::before { background: #d4009a; }
+.x-switch i { top: 7px; left: 10px; box-shadow: 0 1px 2px rgb(0 0 0 / 30%); }
+.x-switch[aria-checked='true'] i { left: 20px; }
+.x-status { color: #5f6672; }
+.x-status i { background: #a3a8b2; }
+.x-status.ok i { background: #16a34a; }
+.x-status.fail i { background: #dc2626; }
+.x-plate .ic-warn { color: #ca8a04; }
+.k .x-why { display: flex; gap: 6px; margin: -2px 0; }
+.x-why .ic { margin-left: -2px; color: #6b7280; }
+.k .x-star { color: #6b7280; }
+.k .x-star.on { color: var(--brand, #d4009a); }
+.x-star.on svg { fill: none; }

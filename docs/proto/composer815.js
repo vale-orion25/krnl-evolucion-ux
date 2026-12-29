@@ -1,50 +1,55 @@
 /* Composer propuesto (#815) para la sección «Composer». Escrito para esta presentación: no usa
    código del producto ni se conecta a ningún servicio. Los datos son ficticios. */
 (() => {
-  const line = (body) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
-  const ICONS = {
-    plus: line('<path d="M12 5v14M5 12h14"/>'),
-    up: line('<path d="M12 19V5M6 11l6-6 6 6"/>'),
-    stop: line('<rect x="6" y="6" width="12" height="12" rx="2"/>'),
-    close: line('<path d="M6 6l12 12M18 6L6 18"/>'),
-    search: line('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),
-    star: line('<path d="M12 4l2.4 5 5.6.7-4.1 3.8 1.1 5.500L12 16.300 7 19l1.100-5.500L4 9.700 9.600 9z"/>'),
-    check: line('<path d="M5 12.500l4.500 4.500L19 7.500"/>'),
-    route: line('<circle cx="6" cy="19" r="2.500"/><circle cx="18" cy="5" r="2.500"/><path d="M8.500 19H16a3.500 3.500 0 0 0 0-7H8a3.500 3.500 0 0 1 0-7h7.500"/>'),
-    orchestrator: line('<circle cx="12" cy="12" r="2.500"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="12" cy="20" r="2"/><path d="M6.500 6.500l3.700 3.700M17.500 6.500l-3.700 3.700M12 14.500V18"/>'),
-    bot: line('<rect x="4" y="8" width="16" height="11" rx="4"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><path d="M9 13.500h.01M15 13.500h.01"/>'),
-    drive: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0066da" d="M4 19l2.500-4.300h15L19 19z"/><path fill="#00ac47" d="M2.500 16.400L9 5h5L6.500 18.300z"/><path fill="#ffba00" d="M9 5h5l7.500 11.400h-5z"/></svg>',
-  };
+  const svg = (body, w = 24, h = 24) => `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${body}</svg>`;
+  const ICONS = Object.fromEntries(Object.entries(window.KRNL_815_ICONS).map(([key, v]) => [key, svg(v.body, v.w, v.h)]));
+  ICONS.openai = svg('<path fill="currentColor" d="M22.28 9.77a5.84 5.84 0 0 0-.5-4.8 6.05 6.05 0 0 0-6.51-2.9A5.84 5.84 0 0 0 10.87 0a6.05 6.05 0 0 0-5.77 4.19 5.84 5.84 0 0 0-3.9 2.84 6.05 6.05 0 0 0 .75 7.1 5.84 5.84 0 0 0 .5 4.8 6.05 6.05 0 0 0 6.51 2.9A5.84 5.84 0 0 0 13.13 24a6.05 6.05 0 0 0 5.77-4.19 5.84 5.84 0 0 0 3.9-2.84 6.05 6.05 0 0 0-.52-7.2zM13.13 22.5a4.52 4.52 0 0 1-2.9-1.05l.14-.08 4.82-2.78a.8.8 0 0 0 .4-.69v-6.8l2.04 1.17a.07.07 0 0 1 .04.06v5.62a4.55 4.55 0 0 1-4.54 4.55zM3.6 18.37a4.52 4.52 0 0 1-.54-3.05l.14.09 4.82 2.78a.8.8 0 0 0 .8 0l5.88-3.4v2.35a.07.07 0 0 1-.03.06L9.8 19.97a4.55 4.55 0 0 1-6.2-1.6zm-1.18-9.9a4.52 4.52 0 0 1 2.36-2l-.01.16v5.56a.8.8 0 0 0 .4.69l5.88 3.39-2.04 1.18a.07.07 0 0 1-.07 0L4.1 14.3a4.55 4.55 0 0 1-1.67-5.83zm16.77 3.9-5.88-3.4 2.04-1.17a.07.07 0 0 1 .07 0l4.84 2.79a4.55 4.55 0 0 1-.7 8.2v-5.72a.8.8 0 0 0-.37-.7zm2.03-3.07-.14-.09-4.82-2.78a.8.8 0 0 0-.8 0L9.58 9.83V7.48a.07.07 0 0 1 .03-.06l4.84-2.79a4.55 4.55 0 0 1 6.77 4.67zM8.57 12.84 6.53 11.67a.07.07 0 0 1-.04-.06V5.99a4.55 4.55 0 0 1 7.47-3.5l-.14.08-4.82 2.78a.8.8 0 0 0-.4.69l-.03 6.8zm1.1-2.4 2.62-1.51 2.62 1.5v3.02l-2.62 1.51-2.62-1.5V10.44z"/>');
+  ICONS.anthropic = svg('<path fill="#C96842" d="M14.16 4h-4.32L3 20h4.22l1.32-3.56h6.92L16.78 20H21L14.16 4zm-4.5 9.44 2.34-6.3 2.34 6.3H9.66z"/>');
+  ICONS.agent = svg('<defs><linearGradient id="x815-agent" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop style="stop-color:var(--brand,#d4009a)"/><stop offset="1" style="stop-color:#7635dc"/></linearGradient></defs><g fill="none" stroke="url(#x815-agent)" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="8" width="18" height="12" rx="4"/><path d="M12 8V5"/></g><g fill="url(#x815-agent)"><circle cx="9" cy="14" r="1.5"/><circle cx="15" cy="14" r="1.5"/><circle cx="12" cy="4" r="1.5"/></g>');
 
+  // Datos ficticios: los mismos del entorno de demostración donde se aprobó el composer.
+  const TINTS = [['#fce4e7', '#b23a57'], ['#eae3fa', '#6c42c6'], ['#dff3e6', '#1b8a5a'], ['#e1edfc', '#2563a8'], ['#fce9d2', '#b85c0f']];
+  const BADGES = { draft: 'Borrador', qa: 'QA', pending: 'Pendiente' };
   const AGENTS = [
-    { id: 'soporte', name: 'Asistente de Soporte (demo)', desc: 'Responde dudas sobre tickets y procedimientos.', color: '#0f7b6c', mine: false },
-    { id: 'ventas', name: 'Analista de Ventas (demo)', desc: 'Resume indicadores y compara períodos.', color: '#5e24d5', mine: true },
-    { id: 'personas', name: 'Guía de Incorporación (demo)', desc: 'Acompaña a quienes se suman al equipo.', color: '#b45309', mine: false },
-    { id: 'legal', name: 'Revisor de Contratos (demo)', desc: 'Marca cláusulas que conviene revisar.', color: '#1d4ed8', mine: true, tag: 'Borrador' },
-    { id: 'marketing', name: 'Redactor de Campañas (demo)', desc: 'Propone textos según el público.', color: '#be185d', mine: false },
-    { id: 'compras', name: 'Asistente de Compras (demo)', desc: 'Ordena cotizaciones y proveedores.', color: '#334155', mine: false },
-    { id: 'ti', name: 'Mesa de Ayuda TI (demo)', desc: 'Guía para accesos, VPN y equipos.', color: '#0369a1', mine: false },
+    { id: 101, name: 'Asistente de Soporte (demo)', desc: 'Responde preguntas frecuentes de soporte usando la base de conocimiento.', ic: 'headset', mine: true, state: '' },
+    { id: 102, name: 'Analista de Ventas (demo)', desc: 'Agente en construcción para análisis de reportes comerciales.', ic: 'chart', mine: true, state: 'draft' },
+    { id: 103, name: 'Onboarding RRHH (demo)', desc: 'Guía a nuevos colaboradores durante su primera semana.', ic: 'users', mine: true, state: 'pending' },
+    { id: 104, name: 'Copiloto de Compras (demo)', desc: 'Compara cotizaciones de proveedores y resume condiciones comerciales.', ic: 'chart', mine: false, state: '' },
+    { id: 105, name: 'Atención a Tiendas (demo)', desc: 'Orienta a locatarios sobre contratos, gastos comunes y horarios.', ic: 'headset', mine: false, state: '' },
+    { id: 106, name: 'Redactor Legal (demo)', desc: 'Borradores de contratos y revisión de cláusulas con apoyo de plantillas.', ic: 'shield', mine: true, state: '' },
+    { id: 107, name: 'Reportes Financieros (demo)', desc: 'Consolida cierres mensuales y explica variaciones.', ic: 'coin', mine: false, state: 'pending' },
+    { id: 108, name: 'Clasificador de Tickets (demo)', desc: 'Prioriza y enruta tickets entrantes según urgencia.', ic: 'headset', mine: true, state: 'rejected' },
+    { id: 109, name: 'Asistente de Capacitación (demo)', desc: 'Arma rutas de aprendizaje a partir del perfil del colaborador.', ic: 'robot', mine: false, state: 'draft' },
+    { id: 120, name: 'Asesor de Garantías (demo)', desc: 'En evaluación con un grupo reducido antes de publicarse.', ic: 'robot', mine: true, state: 'qa' },
+    { id: 110, name: 'Asistente de Licitaciones (demo)', desc: 'Analiza bases de licitación y prepara borradores de respuesta. Archivado tras el piloto.', ic: 'robot', mine: true, state: 'archived' },
+    { id: 111, name: 'Monitor de Calidad de Datos (demo)', desc: 'Revisa cargas diarias y avisa cuando un indicador sale del rango esperado.', ic: 'data', mine: true, state: '' },
+    { id: 112, name: 'Asistente de Arriendos (demo)', desc: 'Responde dudas de locatarios sobre contratos de arriendo y renovaciones.', ic: 'shield', mine: false, state: 'pending' },
+    { id: 113, name: 'Mesa de Ayuda TI (demo)', desc: 'Primer nivel de soporte TI: accesos, VPN, impresoras y licencias.', ic: 'headset', mine: false, state: '' },
+    { id: 114, name: 'Resumidor de Reuniones (demo)', desc: 'Convierte transcripciones en acuerdos, responsables y próximos pasos.', ic: 'brain', mine: false, state: 'draft' },
   ];
   const MODELS = [
-    { id: 'gpt4o', name: 'GPT-4o (demo)', group: 'OpenAI' },
-    { id: 'gptmini', name: 'GPT-4o mini (demo)', group: 'OpenAI' },
-    { id: 'claude', name: 'Claude Sonnet (demo)', group: 'Anthropic', reasoning: true },
-    { id: 'haiku', name: 'Claude Haiku (demo)', group: 'Anthropic' },
-    { id: 'gemini', name: 'Gemini Pro (demo)', group: 'Google', reasoning: true },
+    { id: 'gpt4o', name: 'GPT-4o (demo)', group: 'OpenAI Principal', mark: 'openai' },
+    { id: 'gpt5', name: 'GPT-5 Pro (demo)', group: 'OpenAI Principal', mark: 'openai', reasoning: true },
+    { id: 'gptmini', name: 'GPT-4o mini (demo)', group: 'OpenAI Principal', mark: 'openai' },
+    { id: 'claude', name: 'Claude Sonnet (demo)', group: 'Anthropic Equipo', mark: 'anthropic', reasoning: true },
+    { id: 'haiku', name: 'Claude Haiku (demo)', group: 'Anthropic Equipo', mark: 'anthropic' },
   ];
   const WORKFLOWS = [
-    { id: 'informe', name: 'Informe semanal de soporte (demo)', desc: 'Junta tickets y arma el resumen.', mine: true },
-    { id: 'alta', name: 'Alta de una persona nueva (demo)', desc: 'Accesos, equipo y bienvenida.', from: 'Camila (demo)' },
+    { id: 'wf1', name: 'Triage de tickets', desc: 'Clasifica y deriva tickets de soporte.', mine: true },
+    { id: 'wf2', name: 'Resumen semanal de ventas', desc: 'Genera el resumen comercial de la semana.', from: 'Ana Prado' },
+    { id: 'wf3', name: 'Alta de proveedores', desc: 'Valida y registra proveedores nuevos.', mine: true },
+    { id: 'wf4', name: 'Alerta de métricas', desc: 'Avisa cuando una métrica cae bajo el umbral.', mine: true },
+    { id: 'wf5', name: 'Encuesta de satisfacción', desc: 'Envía y consolida encuestas post-soporte.', mine: true },
+    { id: 'wf6', name: 'Conciliación mensual', desc: 'Cruza facturas y pagos.', mine: true },
   ];
   const TOOLS = [
-    { id: 'web', group: 'Buscar', name: 'Búsqueda web', desc: 'Busca información actual en internet.', ic: 'globe' },
-    { id: 'code', group: 'Cómputo', name: 'Intérprete de código', desc: 'Ejecuta cálculos y análisis de datos.', ic: 'skills' },
+    { id: 'web', group: 'Buscar', name: 'Web Search', desc: 'Busca información actual en internet.', ic: 'search' },
+    { id: 'past', group: 'Buscar', name: 'Buscar en chats pasados', desc: 'Busca en tus conversaciones anteriores.', ic: 'search' },
   ];
   const CONNECTIONS = [
     { id: 1, name: 'Zendesk (demo)', status: 'ok', on: true },
     { id: 2, name: 'Google Drive (demo)', status: 'fail', on: false },
-    { id: 3, name: 'CRM interno (demo)', status: 'oauth', on: false },
-    { id: 4, name: 'Facturación (demo)', status: 'unknown', on: false },
+    { id: 3, name: 'CRM interno (demo)', status: 'unknown', on: false, disabled: true },
   ];
   const STATUS = {
     ok: ['ok', 'OK'], fail: ['fail', 'Fallo'], unknown: ['none', 'Sin probar'],
@@ -54,24 +59,23 @@
   const IMPROVED = (text) => `Ayúdame con lo siguiente, en pasos claros y con un ejemplo: ${text}`;
 
   const fresh = () => ({
-    pick: { kind: 'model', id: 'gpt4o' }, draft: '', files: [], tools: { web: true, code: false },
-    conns: CONNECTIONS.map((c) => ({ ...c })), favorites: new Set(['ventas', 'claude']), seq: 0,
+    pick: { kind: 'model', id: 'gpt4o' }, draft: '', files: [], tools: { web: true, past: false },
+    conns: CONNECTIONS.map((c) => ({ ...c })), favorites: new Set(), seq: 0,
   });
 
   window.KRNL_COMPOSER815 = (state, ctx, { el, icon, btn }) => {
     const s = (ctx.c815 = ctx.c815 || fresh());
     const ic = (name, size = 18) =>
-      ICONS[name] ? el('span', { class: 'ic', style: `width:${size}px;height:${size}px`, html: ICONS[name] }) : icon(name, size);
+      ICONS[name] ? el('span', { class: `ic ic-${name}`, style: `width:${size}px;height:${size}px`, html: ICONS[name] }) : icon(name, size);
     const current = () =>
       s.pick.kind === 'agent' ? AGENTS.find((a) => a.id === s.pick.id)
         : s.pick.kind === 'orchestrator' ? { name: 'Orquestador' } : MODELS.find((m) => m.id === s.pick.id);
     const isAgent = () => s.pick.kind !== 'model';
-    const initials = (name) => name.split(' ').filter((w) => w.length > 2).slice(0, 2).map((w) => w[0]).join('');
-    const agentAvatar = (a, size) =>
-      el('span', { class: 'x-av', style: `width:${size}px;height:${size}px;border-radius:${Math.round(size * 0.28)}px;background:${a.color};font-size:${Math.round(size * 0.34)}px` }, initials(a.name));
-    const logo = (group, size) =>
-      group === 'OpenAI' ? icon('openai', size)
-        : el('span', { class: `x-mark ${group.toLowerCase()}`, style: `font-size:${size}px;width:${size}px` }, group[0]);
+    const agentAvatar = (a, size) => {
+      const [bg, fg] = TINTS[a.id % TINTS.length];
+      return el('span', { class: 'x-av', style: `width:${size}px;height:${size}px;border-radius:${Math.round(size * 0.28)}px;background:${bg};color:${fg}` }, ic(a.ic, Math.round(size * 0.5)));
+    };
+    const logo = (mark, size) => ic(mark, size);
     const canvas = () => box.closest('.k');
 
     /* ---------- Barra ---------- */
@@ -201,13 +205,14 @@
     };
 
     /* ---------- Menú «+» ---------- */
-    const toolCount = () => Object.values(s.tools).filter(Boolean).length;
+    // El agente de la demo no tiene herramientas propias.
+    const toolCount = () => (isAgent() ? 0 : Object.values(s.tools).filter(Boolean).length);
     const connCount = () => {
       const on = (status) => s.conns.filter((c) => c.on && status.includes(c.status)).length;
-      return { active: on(['ok', 'linked', 'unknown']), pending: on(['oauth']), failed: s.conns.filter((c) => c.status === 'fail').length };
+      return { active: on(['ok', 'linked', 'unknown']), pending: on(['oauth']), failed: s.conns.filter((c) => !c.disabled && c.status === 'fail').length };
     };
     const many = (n) => (n === 1 ? 'activa' : 'activas');
-    const toolsSummary = () => (toolCount() ? `${toolCount()} ${many(toolCount())}` : 'Ninguna activa');
+    const toolsSummary = () => (toolCount() ? `${toolCount()} ${many(toolCount())}` : isAgent() ? 'Ninguna disponible' : 'Ninguna activa');
     const connSummary = () => {
       const { active, pending, failed } = connCount();
       return [
@@ -228,7 +233,7 @@
       const top = menu.querySelector('.x-scroll')?.scrollTop || 0;
       const readOnly = isAgent();
       const full = s.files.length >= 10;
-      const tools = TOOLS.filter((t) => !readOnly || s.tools[t.id]);
+      const tools = readOnly ? [] : TOOLS;
       const groups = [...new Set(tools.map((t) => t.group))];
       const toolRow = (t) =>
         el('div', { class: 'x-row' },
@@ -241,8 +246,9 @@
             })));
       const connRow = (c) => {
         const [tone, text] = STATUS[c.status];
-        const blocked = c.status === 'fail';
+        const blocked = !c.disabled && c.status === 'fail';
         const reason = blocked ? 'Esta conexión falló su última prueba. Reintenta la conexión para usarla en el chat.'
+          : c.disabled ? 'Esta conexión está deshabilitada. Habilítala para usarla en el chat.'
           : c.status === 'oauth' ? 'Conecta tu cuenta para usar sus herramientas en el chat.' : '';
         return el('div', { class: 'x-row' },
           el('span', { class: 'x-plate' }, ic(blocked ? 'warn' : 'plug', 15)),
@@ -251,7 +257,7 @@
             blocked
               ? el('span', { class: 'x-tipwrap' },
                 el('button', { type: 'button', class: `x-status x-why ${tone}`, 'aria-label': `Fallo de conectividad · ${c.name}`, 'aria-describedby': `x-why-${c.id}`,
-                  onclick: (e) => e.currentTarget.focus() }, el('i'), text, el('em', { 'aria-hidden': 'true' }, 'i')),
+                  onclick: (e) => e.currentTarget.focus() }, el('i'), text, ic('info', 13)),
                 el('span', { class: 'x-tip', role: 'tooltip', id: `x-why-${c.id}` }, reason))
               : el('span', { class: `x-status ${tone}` }, el('i'), text),
             !blocked && reason && el('small', {}, reason),
@@ -273,7 +279,7 @@
             toggle(`Activar ${c.name}`, c.on, () => {
               c.on = !c.on;
               drawMenu();
-            }, blocked, blocked ? reason : '')));
+            }, blocked || c.disabled, blocked || c.disabled ? reason : '')));
       };
       const item = (mark, label, onclick) =>
         el('button', { type: 'button', class: 'x-item', role: 'menuitem', onclick, disabled: full }, mark, label);
@@ -284,7 +290,7 @@
           drawMenu();
           place();
           menu.querySelector(`[data-sect='${key}']`).focus({ preventScroll: true });
-        } }, ic(mark), el('span', { class: 'x-text' }, el('b', {}, title), el('small', {}, summary)), el('span', { class: 'x-chev' }, icon('chevron', 14))),
+        } }, ic(mark), el('span', { class: 'x-text' }, el('b', {}, title), el('small', {}, summary)), el('span', { class: 'x-chev' }, ic(open[key] ? 'down' : 'right', 16))),
         open[key] && el('div', { class: 'x-body' }, body),
       ];
 
@@ -296,7 +302,7 @@
           }),
           !isAgent() && item(ic('drive'), 'Añadir desde Google Drive', () => driveDialog())),
         el('div', { class: 'x-scroll' },
-          ...section('tools', 'skills', 'Herramientas', toolsSummary(), [
+          ...section('tools', 'wrench', 'Herramientas', toolsSummary(), [
             !tools.length && el('p', { class: 'x-empty' }, 'Este agente no tiene herramientas activas.'),
             ...groups.flatMap((g) => [el('p', { class: 'x-group' }, g), ...tools.filter((t) => t.group === g).map(toolRow)]),
           ].filter(Boolean)),
@@ -350,8 +356,8 @@
     const drawSelector = () => {
       const c = current();
       const kind = isAgent() ? 'Agente' : 'Modelo';
-      const mark = s.pick.kind === 'agent' ? agentAvatar(c, 16) : s.pick.kind === 'orchestrator' ? ic('orchestrator', 16) : logo(c.group, 16);
-      selector.replaceChildren(mark, el('b', {}, c.name), el('small', {}, `· ${kind}`), icon('chevron', 12));
+      const mark = s.pick.kind === 'agent' ? agentAvatar(c, 16) : s.pick.kind === 'orchestrator' ? ic('agent', 16) : logo(c.mark, 16);
+      selector.replaceChildren(mark, el('b', {}, c.name), el('small', {}, `· ${kind}`), ic('chevron', 12));
       selector.title = `${c.name} · ${kind}`;
       selector.setAttribute('aria-label', 'Cambiar agente o modelo');
     };
@@ -361,7 +367,7 @@
       const c = current();
       if (small) small.textContent = isAgent() ? `Agente · ${c.name}` : `Modelo · ${c.name}`;
       const head = box.closest('.main')?.querySelector('.conv-icon');
-      if (head) head.replaceChildren(s.pick.kind === 'agent' ? agentAvatar(c, 22) : s.pick.kind === 'orchestrator' ? ic('orchestrator', 18) : logo(c.group, 16));
+      if (head) head.replaceChildren(s.pick.kind === 'agent' ? agentAvatar(c, 22) : s.pick.kind === 'orchestrator' ? ic('agent', 18) : logo(c.mark, 16));
     });
     const choose = (kind, id) => {
       const changed = s.pick.kind !== kind || s.pick.id !== id;
@@ -388,7 +394,7 @@
       const match = (...texts) => texts.join(' ').toLowerCase().includes(ui.q.trim().toLowerCase());
       const star = (id, name) => {
         const on = s.favorites.has(id);
-        return btn(on ? `Quitar ${name} de favoritos` : `Añadir ${name} a favoritos`, `x-star ${on ? 'on' : ''}`, ic('star', 14), () => {
+        return btn(on ? `Quitar ${name} de favoritos` : `Añadir ${name} a favoritos`, `x-star ${on ? 'on' : ''}`, ic(on ? 'star' : 'starLine', 16), () => {
           if (on) s.favorites.delete(id);
           else s.favorites.add(id);
           drawList();
@@ -414,12 +420,12 @@
             .sort((a, b) => isPick('agent', b.id) - isPick('agent', a.id) || s.favorites.has(b.id) - s.favorites.has(a.id) || a.name.localeCompare(b.name));
           filters.querySelector('.x-total').textContent = `${shown.length} agentes disponibles`;
           list.replaceChildren(...(shown.length
-            ? shown.map((a) => row(agentAvatar(a, 40), a.name, a.desc, () => choose('agent', a.id), { isCurrent: isPick('agent', a.id), tag: a.tag, fav: star(a.id, a.name) }))
+            ? shown.map((a) => row(agentAvatar(a, 40), a.name, a.desc, () => choose('agent', a.id), { isCurrent: isPick('agent', a.id), tag: BADGES[a.state], fav: star(a.id, a.name) }))
             : [empty(ui.q.trim() ? 'Sin resultados para tu búsqueda.' : 'Ningún agente coincide con los filtros seleccionados.')]));
         } else if (ui.tab === 'models') {
           const shown = MODELS.filter((m) => match(m.name, m.group) && (!ui.fav || s.favorites.has(m.id)) && (!ui.provider || m.group === ui.provider));
           const groups = [...new Set(shown.map((m) => m.group))];
-          const activeGroup = s.pick.kind === 'model' ? current().group : 'OpenAI';
+          const activeGroup = s.pick.kind === 'model' ? current().group : MODELS[0].group;
           list.replaceChildren(...(shown.length ? groups.map((g) => {
             const items = shown.filter((m) => m.group === g);
             const open = ui.q.trim() || ui.fav ? true : (ui.open[g] ?? (Boolean(ui.provider) || g === activeGroup));
@@ -427,8 +433,8 @@
               el('button', { type: 'button', class: 'x-gh', 'aria-expanded': String(open), onclick: () => {
                 ui.open[g] = !open;
                 drawList();
-              } }, el('span', {}, g, el('i', {}, String(items.length))), icon('chevron', 16)),
-              open && items.map((m) => row(el('span', { class: 'x-logo' }, logo(m.group, 20)), m.name, m.group, () => choose('model', m.id), { isCurrent: isPick('model', m.id), tag: m.reasoning && 'Razonamiento', fav: star(m.id, m.name) })));
+              } }, el('span', {}, g, el('i', {}, String(items.length))), ic('chevron', 16)),
+              open && items.map((m) => row(el('span', { class: 'x-logo' }, logo(m.mark, 20)), m.name, m.group, () => choose('model', m.id), { isCurrent: isPick('model', m.id), tag: m.reasoning && 'Razonamiento', fav: star(m.id, m.name) })));
           }) : [empty(ui.q.trim() ? 'Sin resultados.' : 'Ningún modelo coincide con los filtros seleccionados.', () => {
             ui.q = '';
             ui.fav = false;
@@ -441,7 +447,7 @@
         } else {
           const shown = WORKFLOWS.filter((w) => match(w.name, w.desc) && (!ui.mine || w.mine));
           list.replaceChildren(...(shown.length
-            ? shown.map((w) => row(el('span', { class: 'x-logo' }, ic('route', 20)), w.name, [w.from && `De ${w.from}`, w.desc].filter(Boolean).join(' · '),
+            ? shown.map((w) => row(el('span', { class: 'x-logo' }, ic('orchestrator', 20)), w.name, [w.from && `De ${w.from}`, w.desc].filter(Boolean).join(' · '),
               () => notice('Chat de workflow', 'En el producto se abre una conversación con este workflow.', selector)))
             : [empty('Sin resultados para tu búsqueda.')]));
         }
