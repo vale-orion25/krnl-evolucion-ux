@@ -133,4 +133,5 @@ footer { color: var(--muted); font-size: 0.75rem; text-align: center; padding: 4
 .summary summary { cursor: pointer; font-weight: 500; color: var(--ink); }
 .summary p { margin: 10px 0 0; }
 .summary b { color: var(--ink); font-weight: 600; }
-.summary span { display: flex; flex-wrap: wrap; gap: 8px; }
+.summary p > span { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+.summary .pr { font-size: 12px; }

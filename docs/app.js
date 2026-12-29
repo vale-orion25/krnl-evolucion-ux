@@ -30,7 +30,7 @@
   const statusOf = (number) => STATUS.find((group) => group.prs.includes(number));
 
   const prLink = (number) =>
-    el('a', { class: 'pr', href: `https://github.com/orion-global/django-langraph-frontend/pull/${number}`, target: '_blank', rel: 'noopener noreferrer', title: `PR en borrador · ${statusOf(number).label}`, 'aria-label': `PR en borrador ${number}, ${statusOf(number).label} (se abre en una pestaña nueva)` }, `#${number}`);
+    el('a', { class: 'pr', href: `https://github.com/orion-global/django-langraph-frontend/pull/${number}`, target: '_blank', rel: 'noopener noreferrer', title: `UX/UI — ${window.SHOWCASE_TITLES[number]} · PR en borrador · ${statusOf(number).label}`, 'aria-label': `PR en borrador ${number}, ${window.SHOWCASE_TITLES[number]}, ${statusOf(number).label} (se abre en una pestaña nueva)` }, `#${number}`);
 
   const draftIcon = () => {
     const span = el('span', { class: 'pr-ico', 'aria-hidden': 'true' });
@@ -240,7 +240,7 @@
   });
 
   document.getElementById('summary').append(...STATUS.map((group) =>
-    el('p', {}, el('b', {}, group.label), ` · ${group.detail}`, el('span', {}, group.prs.map(prLink), (group.items || []).join(', ')))));
+    el('p', {}, el('b', {}, group.label), ` · ${group.detail}`, el('span', {}, group.prs.map((number) => el('span', {}, prLink(number), ` UX/UI — ${window.SHOWCASE_TITLES[number]}`)), (group.items || []).join(', ')))));
 
   window.addEventListener('hashchange', () => select(location.hash.slice(1)));
   select(location.hash.slice(1));
