@@ -26,8 +26,11 @@
     return span;
   };
 
+  const STATUS = window.SHOWCASE_STATUS;
+  const statusOf = (number) => STATUS.find((group) => group.prs.includes(number));
+
   const prLink = (number) =>
-    el('a', { class: 'pr', href: `https://github.com/orion-global/django-langraph-frontend/pull/${number}`, target: '_blank', rel: 'noopener noreferrer', title: 'PR Draft', 'aria-label': `PR Draft ${number} (se abre en una pestaña nueva)` }, `#${number}`);
+    el('a', { class: 'pr', href: `https://github.com/orion-global/django-langraph-frontend/pull/${number}`, target: '_blank', rel: 'noopener noreferrer', title: `PR en borrador · ${statusOf(number).label}`, 'aria-label': `PR en borrador ${number}, ${statusOf(number).label} (se abre en una pestaña nueva)` }, `#${number}`);
 
   const draftIcon = () => {
     const span = el('span', { class: 'pr-ico', 'aria-hidden': 'true' });
@@ -163,10 +166,17 @@
   };
 
   const part = (title, ...content) => el('div', { class: 'part' }, el('h3', {}, title), content);
+  /* Estado de la sección según sus PR; sin PR, queda como pendiente de evolución. */
+  const status = (item) => {
+    const group = item.prs.length ? statusOf(item.prs[0]) : STATUS.find((g) => g.id === 'sin-pr');
+    return el('p', { class: `status ${group.id}` }, el('b', {}, group.label), ` · ${group.detail} `, item.prs.map(prLink));
+  };
+
   const panel = (item) =>
     el('section', { class: 'panel', id: `panel-${item.id}`, 'aria-labelledby': `tab-${item.id}` },
       el('div', { class: 'explain' },
         el('h1', {}, item.title),
+        status(item),
         part('Problema', el('p', {}, item.problem)),
         item.improvements
           ? part('Solución', ...item.improvements.map(([name, text]) => el('p', { class: 'improvement' }, el('b', {}, name), text)))
@@ -228,6 +238,9 @@
       })))
     );
   });
+
+  document.getElementById('summary').append(...STATUS.map((group) =>
+    el('p', {}, el('b', {}, group.label), ` · ${group.detail}`, el('span', {}, group.prs.map(prLink), (group.items || []).join(', ')))));
 
   window.addEventListener('hashchange', () => select(location.hash.slice(1)));
   select(location.hash.slice(1));

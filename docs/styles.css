@@ -126,4 +126,11 @@ footer { color: var(--muted); font-size: 0.75rem; text-align: center; padding: 4
 .explain .part h3 { font-size: 14px; font-weight: 600; line-height: 1.6; }
 .explain p, .explain li, .explain .part .gain, .explain .limit { font-size: 14px; font-weight: 400; line-height: 1.6; }
 .explain .improvement b, .explain li b { font-weight: 600; }
-
+.explain .status { margin: -4px 0 20px; font-size: 13px; color: var(--muted); }
+.status b { color: var(--ink); font-weight: 600; }
+.status .pr { margin-left: 4px; font-size: 13px; }
+.summary { margin: 0; padding: 12px 20px 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.summary summary { cursor: pointer; font-weight: 500; color: var(--ink); }
+.summary p { margin: 10px 0 0; }
+.summary b { color: var(--ink); font-weight: 600; }
+.summary span { display: flex; flex-wrap: wrap; gap: 8px; }
