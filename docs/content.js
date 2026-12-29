@@ -60,8 +60,8 @@ window.SHOWCASE_CONTENT = [
     title: 'Apariencia, cromática y accesibilidad',
     problem: 'Las opciones visuales eran listas desplegables dentro de Preferencias, sin forma de anticipar el efecto.',
     blocks: [live(null, '', {
-      initial: { screen: 'appearance' }, scrollTo: 'Navegación del chat',
-      hint: 'Elige «Clásica» o «Integrada», o cambia cualquier otra opción: se refleja en la vista previa. «Guardar cambios» la aplica; «Cancelar» la descarta. La navegación elegida afecta solo a las conversaciones.',
+      initial: { screen: 'appearance', identity: 'krnl' }, scrollTo: 'Personalización de colores',
+      hint: 'Cambia entre KRNL y SalfaCorp, prueba las paletas y las burbujas: se reflejan en la vista previa. «Guardar cambios» las aplica; «Cancelar» las descarta.',
     })],
     changes: ['Una sección propia para la apariencia', 'La vista previa muestra el chat tal como quedará', 'Los cambios se aplican solo al guardar'],
     value: 'Probar deja de ser un riesgo. La persona decide con lo que ve, no con lo que imagina.',
@@ -72,10 +72,10 @@ window.SHOWCASE_CONTENT = [
     title: 'Color de los mensajes propios',
     problem: 'El color de los mensajes propios era fijo e intenso, y competía con la respuesta.',
     blocks: [live(null, '', {
-      initial: { screen: 'appearance' }, scrollTo: 'Color de tus burbujas',
-      hint: 'Elige un color o escribe un código HEX. «Guardar cambios» lo aplica, «Cancelar» lo descarta y «Restablecer» vuelve al color de la marca.',
+      initial: { screen: 'appearance', identity: 'krnl' }, scrollTo: 'Color de tus burbujas',
+      hint: 'Elige uno de los seis colores y cambia de identidad en la misma tarjeta. «Guardar cambios» lo aplica, «Cancelar» lo descarta y «Restablecer» vuelve al corporativo.',
     })],
-    changes: ['Un color inicial más suave', 'Colores sugeridos o uno propio', 'El texto se mantiene legible con cualquier color'],
+    changes: ['Seis opciones que siguen la identidad', 'Independiente de la paleta de la interfaz', 'Texto neutro y legible'],
     value: 'Una personalización pequeña hace que la herramienta se sienta propia, sin dejar que se vuelva ilegible.',
   },
 ];
@@ -86,8 +86,8 @@ const EXPLAIN = {
   composer: {"problem": "La caja de escritura muestra muchos controles a la vez, que compiten con el mensaje.", "changes": ["Un botón «+» reúne adjuntos, herramientas y conexiones", "Agente o modelo en una sola línea", "La caja crece mientras se escribe"], "gain": "Escribe con menos distracciones, sin perder opciones.", "note": null},
   inicio: {"problem": "Las sugerencias bajo la caja distraen de lo principal: hacer la propia pregunta.", "changes": ["Sin sugerencias bajo la caja", "Menú abierto en el inicio", "Menú recogido al conversar"], "gain": "Sabe de inmediato qué hacer y gana espacio al conversar.", "note": null},
   navegacion: {"problem": "Los elementos de navegación reducen el espacio disponible para leer las conversaciones.", "solution": "Ofrecer dos estilos de navegación, según la preferencia de cada usuario: clásica e integrada.", "gain": "Cada persona puede elegir cómo navegar y aprovechar mejor el espacio de lectura.", "note": "La navegación integrada es opcional y aplica exclusivamente a conversaciones activas. No afecta al inicio ni al resto de KRNL. La elección se guarda en este navegador. Solo en computador."},
-  apariencia: {"problem": "Las opciones visuales no muestran su efecto antes de aplicarlas, no permiten elegir la gama de colores y no hay un contraste intermedio.", "improvements": [["Apariencia", "Configuración propia, con vista previa del chat en tiempo real y aplicación al guardar."], ["Cromática", "Catorce paletas para fondos, menús y líneas, y tres estilos de menú lateral."], ["Accesibilidad", "Tres niveles de contraste: Normal, Reforzado y Alto."], ["Navegación del chat", "Cada persona elige Clásica o Integrada en Mi cuenta → Apariencia y ve el resultado en la vista previa. Integrada es opcional y solo cambia las conversaciones activas. Todavía no tiene PR."]], "gain": "Ajusta KRNL a su gusto y a su vista, y ve el resultado antes de decidir.", "note": "La paleta, «Diferenciado» y «Reforzado» duran solo en la pestaña.", "extras": [["Carga sin destello", "El tema elegido se aplica desde el primer instante."], ["Página sin rebote", "Con ratón o trackpad se detiene al llegar al final. En el teléfono no cambia.", 832]]},
-  burbujas: {"problem": "El color de los mensajes propios es fijo e intenso y compite con la respuesta.", "changes": ["Color inicial más suave", "Colores sugeridos o uno propio", "El texto se ajusta para seguir legible"], "gain": "Distingue sus mensajes con un color cómodo.", "note": "El color se guarda solo en el navegador."},
+  apariencia: {"problem": "Las opciones visuales no muestran su efecto antes de aplicarlas, y las paletas genéricas no respetan la identidad de cada empresa.", "improvements": [["Identidad corporativa", "Logo y colores de la organización, solo en lectura, y tres paletas derivadas de ellos: Predeterminada, Suave y Pastel."], ["Una sola tarjeta", "«Personalización de colores» reúne la paleta de la interfaz y el color de las burbujas, que se eligen por separado."], ["Opciones conocidas", "Tema (Claro, Oscuro y Sistema), Estilo del menú (Integrado y Contrastado) y Contraste (Normal y Alto, en tema claro) se conservan."], ["Tras el feedback del equipo", "Se retiran las paletas genéricas y las opciones «Diferenciado» y «Reforzado»."], ["Navegación del chat", "Se mantiene: Clásica o Integrada, solo en conversaciones. Todavía no tiene PR."]], "gain": "Personaliza KRNL sin perder la identidad de su empresa y ve el resultado antes de decidir.", "note": "La paleta y el color de burbuja se guardan solo en este navegador. Esta versión aún no está integrada en los PR enlazados.", "extras": [["Carga sin destello", "El tema elegido se aplica desde el primer instante."], ["Página sin rebote", "Con ratón o trackpad se detiene al llegar al final. En el teléfono no cambia.", 832]]},
+  burbujas: {"problem": "El color de los mensajes propios es fijo e intenso y no sigue la identidad de cada empresa.", "changes": ["Cinco tonos derivados del color corporativo y un gris neutro", "«Corporativo» de inicio y «Restablecer»", "El texto se mantiene legible y se refuerza con «Alto»"], "gain": "Distingue sus mensajes con un color propio de su empresa.", "note": "El color se guarda solo en el navegador. Las seis opciones reemplazan al selector libre de colores y aún no están en el PR enlazado."},
 };
 const PRS = { chat: [813], composer: [815], inicio: [817], apariencia: [820, 824], burbujas: [820] };
 window.SHOWCASE_CONTENT.forEach((item) => (item.prs = PRS[item.id] || []));

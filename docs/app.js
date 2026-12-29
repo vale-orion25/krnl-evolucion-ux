@@ -140,8 +140,8 @@
           const title = [...proto.node.querySelectorAll('.ap h3')].find((h) => h.textContent === block.scrollTo);
           if (!area || !title) return;
           // La última tarjeta se muestra al final de la página, junto a «Guardar cambios».
-          const card = title.closest('.ap-card');
-          if (!card.nextElementSibling) {
+          const card = title.closest('.ap-sec') || title.closest('.ap-card');
+          if (!card.nextElementSibling && card.classList.contains('ap-card')) {
             area.scrollTop = area.scrollHeight;
             return;
           }

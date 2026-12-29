@@ -1,31 +1,37 @@
 /* Pantalla «Apariencia» del prototipo: las opciones cambian la vista previa; solo «Guardar
    cambios» las aplica al resto de la pantalla y «Cancelar» las descarta. */
 (() => {
-  const { el, icon, btn, PALETTES, PRESETS, BASE, LEVELS } = window.KRNL;
+  const { el, btn, BASE, HIGH_BG, readableOn } = window.KRNL;
+  const IDENTITIES = window.KRNL_IDENTITIES;
   const KEYS = ['mode', 'nav', 'palette', 'tone', 'contrast', 'bubble'];
   const pick = (state) => Object.fromEntries(KEYS.map((k) => [k, state[k]]));
+  const BUBBLES = { 'tone-1': 'Muy tenue', 'tone-2': 'Tenue', 'tone-3': 'Medio', default: 'Corporativo', 'tone-5': 'Oscuro', gris: 'Gris neutro' };
+  const MENU = '#0D1524';
 
-  const thumb = (c, { side = c.sidebar, sideInk = c.sec, box = c.divider, weight = 1 } = {}) =>
-    el('span', { class: 'thumb', style: `--t-bg:${c.bg};--t-side:${side};--t-ink:${sideInk};--t-text:${c.text};--t-sec:${c.sec};--t-paper:${c.paper};--t-box:${box};--t-weight:${weight}px` },
+  const thumb = (c, { side = c.sidebar, sideInk = c.sec, accent, lifted } = {}) =>
+    el('span', { class: `thumb ${lifted ? 'lifted' : ''}`, style: `--t-bg:${c.bg};--t-side:${side};--t-ink:${sideInk};--t-text:${c.text};--t-sec:${c.sec};--t-paper:${c.paper};--t-box:${c.divider};--t-accent:${accent}` },
       el('i', { class: 'a' }, el('b'), el('b'), el('b')), el('i', { class: 't' }), el('i', { class: 'c' }, el('b'), el('b'), el('b')));
 
   const navThumb = (integrated) =>
     el('span', { class: `nthumb ${integrated ? 'int' : ''}` }, el('i', { class: 'top' }), el('i', { class: 'left' }), el('i', { class: 'lines' }), el('i', { class: 'input' }));
 
+  const dots = (list) => el('span', { class: 'dots', 'aria-hidden': 'true' }, list.map((color) => el('i', { style: `background:${color}` })));
+
   window.KRNL_APPEARANCE = (state, ctx, options, api) => {
     ctx.draft = ctx.draft || pick(state);
     ctx.saved = pick(state);
+    const identity = IDENTITIES[state.identity];
     const preview = window.KRNL.create({ ...state, ...ctx.draft, screen: 'chat', view: 'conversation' }, { preview: true });
     const cards = el('div', { class: 'ap-cards' });
     const dirty = () => KEYS.some((k) => JSON.stringify(ctx.draft[k]) !== JSON.stringify(ctx.saved[k]));
     const save = btn('Guardar cambios', 'ap-save', 'Guardar cambios', () => {
       const next = { ...ctx.draft };
+      ctx.scroll = root.scrollTop;
       api.set(next);
       options.onSave?.(next);
     });
     const cancel = btn('Cancelar', 'ap-cancel', 'Cancelar', () => {
       ctx.draft = { ...ctx.saved };
-      ctx.hex = undefined;
       update();
     });
     const change = (patch) => {
@@ -33,98 +39,96 @@
       update();
     };
 
-    const choices = (key, list, { render, cls = '' }) =>
-      el('div', { class: `ap-options ${cls}`, role: 'radiogroup' },
-        list.map(([value, label, extra]) => {
+    const choices = (key, list, { label, render, cls = '' }) =>
+      el('div', { class: `ap-options ${cls}`, role: 'radiogroup', 'aria-label': label },
+        list.map(([value, name, extra, swatches]) => {
           const on = ctx.draft[key] === value;
           return el('button', { type: 'button', role: 'radio', 'aria-checked': String(on), class: on ? 'on' : '', 'data-key': `${key}-${value}`, onclick: () => change({ [key]: value }) },
-            render(value), el('span', {}, on ? `✓ ${label}` : label), extra && el('small', {}, extra));
+            render(value), swatches && dots(swatches), el('span', {}, on ? `✓ ${name}` : name), extra && el('small', {}, extra));
         }));
 
-    const card = (title, text, ...content) => el('section', { class: 'ap-card' }, el('h3', {}, title), el('p', {}, text), content);
+    const card = (title, text, ...content) =>
+      el('section', { class: 'ap-card' }, el('h3', {}, title), text && el('p', {}, text), content);
 
     const draw = () => {
       const mode = ctx.draft.mode === 'system' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : ctx.draft.mode;
-      const original = BASE.light;
-      const paletteList = ctx.more ? Object.keys(PALETTES) : ['original', 'pearl', 'sand', 'slate', 'sage'];
-      if (!paletteList.includes(ctx.draft.palette)) paletteList.push(ctx.draft.palette);
-      const bubble = ctx.draft.bubble;
-      const chosen = bubble.id === 'custom' ? bubble.hex : '#D4009A';
-      const parseHex = (value) => {
-        const match = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(value.trim());
-        if (!match) return null;
-        const hex = match[1].length === 3 ? match[1].replace(/./g, '$&$&') : match[1];
-        return `#${hex.toUpperCase()}`;
+      const own = mode === 'dark' ? identity.accentDark : identity.seed;
+      const plain = (scheme, high) => ({ ...BASE[scheme], sidebar: BASE[scheme].paper, ...(high && { bg: HIGH_BG }) });
+      /** Colores de una paleta en el tema que se ve. */
+      const paletteOf = (id) => {
+        if (id === 'original') return { c: plain(mode), accent: own, menu: MENU };
+        const p = identity.palettes[id].normal;
+        const c = p[mode];
+        return { c: { ...c, sec: c.textSecondary }, accent: p.accent[mode], menu: p.menu };
       };
-      const text = ctx.hex ?? chosen;
-      const visual = el('input', { type: 'color', class: 'ap-visual', 'aria-label': 'Selector visual de color', value: (parseHex(text) || '#000000').toLowerCase(), 'data-key': 'visual' });
-      visual.addEventListener('change', () => {
-        ctx.hex = visual.value.toUpperCase();
-        change({ bubble: { id: 'custom', hex: ctx.hex } });
+      const current = paletteOf(ctx.draft.palette);
+      const paletteThumb = ({ c, accent }) => thumb(c, { accent });
+      const menuThumb = (value) =>
+        thumb(current.c, value === 'contrast'
+          ? { side: current.menu, sideInk: '#FFFFFF', accent: current.accent }
+          : { side: ctx.draft.palette === 'original' ? current.c.paper : current.c.bg, accent: current.accent });
+      const contrastThumb = (value) => {
+        const high = value === 'high';
+        if (ctx.draft.palette === 'original') return thumb(plain('light', high), { accent: identity.seed, lifted: high });
+        const p = identity.palettes[ctx.draft.palette][high ? 'high' : 'normal'];
+        return thumb({ ...p.light, sec: p.light.textSecondary }, { accent: p.accent.light, lifted: high });
+      };
+
+      const select = el('select', { class: 'ap-identity', 'aria-label': 'Identidad de ejemplo', title: 'Identidad de ejemplo', 'data-key': 'identity' },
+        Object.entries(IDENTITIES).map(([id, item]) => el('option', { value: id, selected: id === state.identity }, item.name)));
+      select.addEventListener('change', () => {
+        ctx.scroll = root.scrollTop;
+        ctx.focus = 'identity';
+        api.set({ identity: select.value });
       });
-      const code = el('input', { type: 'text', value: text, spellcheck: 'false', 'data-key': 'hex' });
-      const error = el('small', { class: 'ap-error' }, parseHex(text) ? '' : 'Usa un código como #7A3FA0.');
-      code.addEventListener('input', () => {
-        ctx.hex = code.value;
-        const hex = parseHex(code.value);
-        error.textContent = hex ? '' : 'Usa un código como #7A3FA0.';
-        if (hex) change({ bubble: { id: 'custom', hex } });
-      });
-      const restore = btn('Restablecer', 'ap-more', 'Restablecer', () => {
-        ctx.hex = undefined;
-        change({ bubble: { id: 'default' } });
-      });
-      restore.disabled = bubble.id === 'default';
+
+      const chosen = ctx.draft.bubble.id;
+      const high = ctx.draft.contrast === 'high';
+      const list = identity.bubbles[high ? `${mode}-high` : mode];
+      const restore = btn('Restablecer', 'ap-more', 'Restablecer', () => change({ bubble: { id: 'default' } }));
+      restore.disabled = chosen === 'default';
+
       cards.replaceChildren(
         card('Tema', 'Claro u oscuro. Se guarda en tu cuenta.',
           choices('mode', [['light', 'Claro'], ['dark', 'Oscuro'], ['system', 'Sistema']], {
+            label: 'Tema',
+            cls: 'pal',
             render: (v) => (v === 'system'
-              ? el('span', { class: 'thumb-split' }, thumb(BASE.light, { side: BASE.light.paper }), thumb(BASE.dark, { side: BASE.dark.paper }))
-              : thumb(BASE[v], { side: BASE[v].paper })),
-          }),
-          el('p', { class: 'ap-hint' }, ctx.draft.mode === 'system' ? 'Sigue la configuración de tu dispositivo.' : mode === 'light' ? 'Fondo claro, cómodo en espacios iluminados.' : 'Fondo oscuro que reduce el brillo.')),
-        card('Paleta cromática', 'Tiñe fondos, menús y líneas. Temporal: solo se conserva en esta pestaña.',
-          choices('palette', paletteList.map((id) => [id, PALETTES[id].name]), {
-            render: (id) => (id === 'original' ? thumb(original, { side: original.paper }) : thumb(PALETTES[id].light, { box: PALETTES[id].light.outline })),
-          }),
-          btn(ctx.more ? 'Ver menos paletas' : 'Ver más paletas', 'ap-more', ctx.more ? 'Ver menos paletas' : 'Ver más paletas', () => {
-            ctx.more = !ctx.more;
-            draw();
+              ? el('span', { class: 'thumb-split' }, thumb(plain('light'), { accent: identity.seed }), thumb(plain('dark'), { accent: identity.accentDark }))
+              : thumb(plain(v), { accent: v === 'dark' ? identity.accentDark : identity.seed })),
           })),
+        el('section', { class: 'ap-card ap-colors' },
+          el('div', { class: 'ap-row' }, el('h3', {}, 'Personalización de colores'), select),
+          el('div', { class: 'ap-sec' },
+            el('small', { class: 'ap-label' }, 'Identidad corporativa'),
+            el('div', { class: 'ap-row' },
+              window.KRNL.logo(mode === 'dark', state.identity),
+              el('span', { role: 'img', 'aria-label': `Colores corporativos: ${identity.dots.join(', ')}` }, dots(identity.dots))),
+            identity.note && el('small', { class: 'ap-label' }, identity.note)),
+          el('div', { class: 'ap-sec' },
+            el('h3', { class: 'ap-sub' }, 'Paleta de la interfaz'),
+            choices('palette', [['original', 'Predeterminada'], ['soft', 'Suave'], ['pastel', 'Pastel']].map(([id, name]) => {
+              const p = paletteOf(id);
+              return [id, name, null, [p.accent, p.c.bg, p.menu]];
+            }), { label: 'Paleta de la interfaz', cls: 'pal', render: (id) => paletteThumb(paletteOf(id)) })),
+          el('div', { class: 'ap-sec' },
+            el('div', { class: 'ap-row' }, el('h3', { class: 'ap-sub' }, 'Color de tus burbujas'), restore),
+            el('div', { class: 'swatches ap-bubbles', role: 'radiogroup', 'aria-label': 'Color de tus burbujas' },
+              list.map(([id, background, color]) => btn(BUBBLES[id], `swatch ${chosen === id ? 'on' : ''}`, chosen === id ? '✓' : '', () => change({ bubble: { id } }),
+                { role: 'radio', 'aria-checked': String(chosen === id), style: `background:${background};color:${color}`, 'data-key': `bubble-${id}` }))),
+            el('small', { class: 'ap-label' }, BUBBLES[chosen])),
+          el('p', { class: 'ap-hint' }, 'Ambas se guardan solo en este navegador.')),
         card('Navegación del chat', 'Solo cambia las conversaciones activas, en pantallas grandes. Se guarda en este navegador con Guardar cambios.',
           choices('nav', [
             ['classic', 'Clásica', 'Barra superior y menú lateral, como en el inicio del chat.'],
             ['integrated', 'Integrada', 'En la conversación, sin barra superior: el menú lateral se abre con el cursor, su botón o el teclado.'],
-          ], { render: (v) => navThumb(v === 'integrated'), cls: 'nav' })),
-        card('Estilo del menú lateral', 'Uniforme y Contrastado se guardan en tu cuenta; Diferenciado dura solo en esta pestaña.',
-          choices('tone', [['blend', 'Uniforme'], ['distinct', 'Diferenciado'], ['contrast', 'Contrastado']], {
-            render: (v) => thumb(original, v === 'blend' ? { side: '#FFFFFF' } : v === 'distinct' ? { side: '#ECEEF3' } : { side: '#0D1524', sideInk: '#FFFFFF' }),
-          })),
-        card('Contraste', 'Normal y Alto se guardan en tu cuenta; Reforzado dura solo en esta pestaña.',
-          choices('contrast', [['normal', 'Normal'], ['reinforced', 'Reforzado'], ['high', 'Alto']], {
-            render: (v) => {
-              const c = v === 'normal' ? original : { ...original, ...LEVELS[v].light };
-              return thumb(c, { side: '#FFFFFF', box: c.outline, weight: v === 'high' ? 2 : 1 });
-            },
-          })),
-        el('section', { class: 'ap-card' },
-          el('div', { class: 'ap-row' }, el('h3', {}, 'Color de tus burbujas'), restore),
-          el('p', {}, 'Elige el color de tus mensajes en el chat.'),
-          el('div', { class: 'swatches', role: 'radiogroup' },
-            PRESETS.map(([id, name, light, dark]) => btn(name, `swatch ${bubble.id === id ? 'on' : ''}`, bubble.id === id ? '✓' : '', () => {
-              ctx.hex = undefined;
-              change({ bubble: { id } });
-            }, { role: 'radio', 'aria-checked': String(bubble.id === id), style: `background:${mode === 'dark' ? dark : light};color:${readable(mode === 'dark' ? dark : light)}`, 'data-key': `bubble-${id}` })),
-            btn('Color personalizado', `swatch pencil ${bubble.id === 'custom' ? 'on' : ''}`, bubble.id === 'custom' ? '✓' : icon('edit', 16), () => {
-              ctx.picker = !ctx.picker;
-              update();
-            }, { 'aria-expanded': String(Boolean(ctx.picker)), style: bubble.id === 'custom' ? `background:${bubble.hex};color:${readable(bubble.hex)}` : '', 'data-key': 'custom' })),
-          ctx.picker && el('div', { class: 'ap-picker' }, visual, el('label', {}, el('span', {}, 'Código HEX'), code), error),
-          el('p', { class: 'ap-hint' }, bubble.id === 'custom' ? `Color personalizado ${bubble.hex}` : PRESETS.find((p) => p[0] === bubble.id)[1], el('br'), 'Este color se conserva solo en este navegador.')));
-    };
-    const readable = (hex) => {
-      const n = parseInt(hex.slice(1), 16);
-      return ((n >> 16) * 0.299 + ((n >> 8) & 255) * 0.587 + (n & 255) * 0.114) > 150 ? '#1C252E' : '#FFFFFF';
+          ], { label: 'Navegación del chat', render: (v) => navThumb(v === 'integrated'), cls: 'nav' })),
+        card('Estilo del menú', 'Se guarda en tu cuenta.',
+          choices('tone', [['blend', 'Integrado'], ['contrast', 'Contrastado']], { label: 'Estilo del menú', render: menuThumb })),
+        mode === 'light' && card('Contraste', 'Solo en tema claro. Se guarda en tu cuenta.',
+          choices('contrast', [['normal', 'Normal'], ['high', 'Alto', 'Fondo de página más oscuro, para que destaquen las tarjetas.']], { label: 'Contraste', render: contrastThumb })));
+      // Los controles de la página usan el color corporativo guardado.
+      root.style.setProperty('--sel', `var(--brand, ${identity.seed})`);
     };
 
     const update = () => {
@@ -136,11 +140,10 @@
       root.scrollTop = scroll;
       const target = key && cards.querySelector(`[data-key="${key}"]`);
       target?.focus({ preventScroll: true });
-      if (key === 'hex' && target) target.setSelectionRange(target.value.length, target.value.length);
       status.textContent = dirty() ? 'Cambios sin guardar' : 'Nada cambia en KRNL hasta que pulses Guardar cambios.';
     };
 
-    const status = el('span', { role: 'status' }, 'Nada cambia en KRNL hasta que pulses Guardar cambios.');
+    const status = el('span', { role: 'status' });
     const root = el('div', { class: 'ap', tabindex: 0 },
       el('nav', { class: 'ap-nav' }, el('b', {}, 'Mi cuenta'),
         ['Perfil', 'Preferencias', 'Apariencia', 'Seguridad', 'Conectores', 'Notificaciones', 'Uso', 'Desarrolladores'].map((t) => el('span', { class: t === 'Apariencia' ? 'on' : '' }, t))),
@@ -159,8 +162,16 @@
     };
 
     draw();
+    status.textContent = dirty() ? 'Cambios sin guardar' : 'Nada cambia en KRNL hasta que pulses Guardar cambios.';
     save.disabled = cancel.disabled = !dirty();
-    requestAnimationFrame?.(preview.fit);
+    // Al cambiar de identidad o guardar se vuelve a dibujar: se conserva la posición.
+    const { scroll, focus } = ctx;
+    ctx.scroll = ctx.focus = undefined;
+    requestAnimationFrame(() => {
+      if (scroll) root.scrollTop = scroll;
+      if (focus) cards.querySelector(`[data-key="${focus}"]`)?.focus({ preventScroll: true });
+      preview.fit();
+    });
     return root;
   };
 })();

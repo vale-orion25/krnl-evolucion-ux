@@ -20,45 +20,12 @@
     el('button', { type: 'button', class: cls, 'aria-label': label, title: label, onclick, ...extra }, children);
 
   /* ---------- Color ---------- */
-  const s = (c) => ({ bg: c[0], paper: c[1], sidebar: c[2], neutral: c[3], divider: c[4], outline: c[5], text: c[6], sec: c[7], ter: c[8] });
-  const P = (name, menu, light, dark) => ({ name, menu, light: s(light), dark: s(dark) });
-  const PALETTES = {
-    original: { name: 'Original' },
-    pearl: P('Gris perla', '#33353D', ['#ECEDEF', '#FDFDFE', '#E4E5E9', '#E9EAEE', '#D9DBE0', '#CBCDD4', '#1F2126', '#43474F', '#4F535D'], ['#1C1D21', '#26272C', '#17181B', '#2E3036', '#393B42', '#474A53', '#F0F1F4', '#C6C9D1', '#ADB1BB']),
-    sand: P('Arena', '#453A27', ['#F3ECDF', '#FFFCF5', '#EBE1CE', '#F0E8D9', '#E0D4BE', '#D2C3A7', '#2C251A', '#514532', '#5C503C'], ['#1D1912', '#282218', '#17140E', '#322B1F', '#3D3526', '#4C4230', '#F5EFE2', '#D2C7B0', '#BBAF95']),
-    slate: P('Pizarra', '#223349', ['#E6EBF0', '#FBFCFD', '#D9E1EA', '#E3E9EF', '#C8D3DF', '#B7C4D3', '#17212E', '#35455A', '#425267'], ['#121A24', '#1B2533', '#0E141C', '#243143', '#2F3F54', '#3D5069', '#EAF0F7', '#BDCADA', '#A3B2C5']),
-    sage: P('Salvia', '#27402D', ['#E9EFE8', '#FBFDFB', '#DCE5DA', '#E6EDE4', '#CBD8C8', '#BCCBB8', '#1B261C', '#374A39', '#425644'], ['#131B15', '#1C271F', '#0F1611', '#253329', '#304135', '#3E5244', '#EBF3EC', '#BFD1C2', '#A6BAAA']),
-    mocha: P('Moka', '#3D2C24', ['#EDE3DC', '#FCF8F5', '#E3D5CA', '#EBDFD7', '#D8C6B9', '#C9B2A3', '#2E201A', '#4F3B31', '#59443A'], ['#1E1613', '#2A201C', '#18110E', '#352822', '#42322B', '#513E35', '#F4EAE4', '#D3C0B5', '#BCA79B']),
-    graphite: P('Grafito', '#27272A', ['#E6E6E8', '#FAFAFA', '#DADADD', '#E3E3E5', '#C9C9CD', '#BBBBC0', '#161618', '#38383D', '#46464C'], ['#141415', '#1F1F21', '#0E0E0F', '#29292C', '#343438', '#434348', '#F2F2F3', '#C7C7CB', '#ACACB2']),
-    ivory: P('Marfil', '#47432F', ['#F8F5E8', '#FFFEF8', '#F1EDDA', '#F5F2E3', '#E5E0C8', '#D6D0B4', '#27251A', '#494632', '#54503C'], ['#1B1A14', '#25241C', '#151410', '#2F2D23', '#3A382B', '#49462F', '#F4F2E6', '#CFCBB6', '#B7B39E']),
-    taupe: P('Topo', '#4A413C', ['#E9E4E0', '#FCFAF9', '#DED7D2', '#E6E0DC', '#D1C8C1', '#C2B7AF', '#27211E', '#453C37', '#4F4540'], ['#1B1817', '#262220', '#151312', '#302B28', '#3B3532', '#4A433F', '#F2EEEC', '#CCC4BF', '#B4ABA5']),
-    lavender: P('Lavanda', '#352E57', ['#ECEAF6', '#FCFCFF', '#E2DEF1', '#E9E6F4', '#D3CEE8', '#C3BDDD', '#201C33', '#3F395C', '#4A4468'], ['#17151F', '#211E2D', '#111018', '#2B273B', '#363148', '#453F5C', '#EFEDF8', '#C8C3DE', '#AFA9C8']),
-    mist: P('Niebla', '#35454B', ['#EAF2F3', '#FBFDFD', '#DEEAEC', '#E7EFF0', '#CBDCDF', '#BACED2', '#182427', '#35494E', '#40555B'], ['#151C1E', '#1F282B', '#101618', '#293437', '#344144', '#425255', '#ECF3F4', '#C0D0D3', '#A6B9BD']),
-    terracotta: P('Terracota', '#5F2D20', ['#F5E3DA', '#FFF9F6', '#EDD3C6', '#F2DED4', '#E3C2B2', '#D5AF9C', '#321B13', '#573226', '#633B2E'], ['#201410', '#2D1D17', '#19100C', '#39251E', '#472F26', '#583B30', '#F8EAE4', '#DBBDB1', '#C5A497']),
-    olive: P('Oliva', '#3F4222', ['#EDEDD8', '#FDFDF5', '#E2E2C6', '#E9E9D2', '#D4D4B0', '#C4C49C', '#24250F', '#42441F', '#4D4F29'], ['#191A0F', '#232516', '#131409', '#2D301D', '#383B25', '#474B2F', '#F1F2E2', '#C9CCAA', '#B0B491']),
-    petrol: P('Petróleo', '#0E3F49', ['#DCEDEE', '#FAFDFD', '#CBE3E5', '#D8EAEB', '#B7D5D8', '#A2C6CA', '#0C262B', '#1F4A51', '#2A565D'], ['#0C1B1F', '#13272C', '#081417', '#1A333A', '#234048', '#2E515A', '#E6F4F5', '#B2D3D7', '#96BEC3']),
-  };
   const BASE = {
     light: { bg: '#F7F7F8', paper: '#FFFFFF', sidebar: '#FFFFFF', neutral: '#EFF1F6', divider: '#ECEDEF', outline: '#E8E9EC', text: '#25272C', sec: '#5F6672', ter: '#676E7A', line: '#EBEBEF', table: '#F7F8FA' },
     dark: { bg: '#0B0F1A', paper: '#111827', sidebar: '#111827', neutral: '#1F2A40', divider: '#1F2D40', outline: '#1F2D40', text: '#E8EDF5', sec: '#CDD5E2', ter: '#9AA6B9', line: '#1F2D40', table: '#111827' },
   };
-  const LEVELS = {
-    high: {
-      light: { text: '#000000', sec: '#1A2335', ter: '#2D3748', divider: '#4A5568', outline: '#4A5568', link: '#A40078', accent: '#740056' },
-      dark: { text: '#FFFFFF', sec: '#DDE1EC', ter: '#C3CAD8', divider: '#9AA5B8', outline: '#9AA5B8', link: '#F690D8', accent: '#FDE8F6' },
-    },
-    reinforced: {
-      light: { text: '#141A21', sec: '#38424D', ter: '#434D59', divider: '#98A1AD', outline: '#636D79', link: '#A40078', accent: '#A40078' },
-      dark: { text: '#F5F7FA', sec: '#D8DEE6', ter: '#C6CDD6', divider: '#6B7684', outline: '#939DAA', link: '#F690D8', accent: '#F690D8' },
-    },
-  };
-  const PRESETS = [
-    ['default', 'Color de la marca', '#DAC8F5', '#4A1BAB'],
-    ['gris', 'Gris', '#E9ECF1', '#3A424D'], ['rosa', 'Rosa', '#FBE1F0', '#5A1E46'], ['lavanda', 'Lavanda', '#EBE5FB', '#3B2A6B'],
-    ['azul', 'Azul', '#E0EDFD', '#1E3A5F'], ['verde', 'Verde', '#E0F3E8', '#1D4A36'], ['arena', 'Arena', '#F5EDDD', '#4D4128'],
-    ['magenta', 'Magenta', '#D4009A', '#D4009A'], ['violeta', 'Violeta', '#5E24D5', '#5E24D5'], ['petroleo', 'Azul petróleo', '#0F5F6E', '#0F5F6E'],
-    ['profundo', 'Azul profundo', '#103A8C', '#103A8C'], ['grafito', 'Grafito', '#2B333C', '#2B333C'], ['frambuesa', 'Frambuesa', '#B0124F', '#B0124F'],
-  ];
+  /** Fondo de página de «Alto». */
+  const HIGH_BG = '#DDE1EC';
 
   const luminance = (hex) => {
     const [r, g, b] = [1, 3, 5].map((i) => {
@@ -80,44 +47,55 @@
   const scheme = (state) =>
     state.mode === 'system' ? (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : state.mode;
 
+  const IDENTITIES = window.KRNL_IDENTITIES;
+  /** «Alto» actúa en claro, como en producción. */
+  const highLight = (state) => state.contrast === 'high' && scheme(state) === 'light';
+
   const bubbleColors = (state) => {
-    const { id, hex } = state.bubble;
-    const dark = scheme(state) === 'dark';
-    const preset = PRESETS.find((p) => p[0] === id);
-    const background = id === 'custom' ? hex : preset[dark ? 3 : 2];
+    const { id } = state.bubble;
+    const mode = scheme(state);
+    const identity = IDENTITIES[state.identity];
+    if (identity) {
+      const list = identity.bubbles[state.contrast === 'high' ? `${mode}-high` : mode];
+      const [, background, color] = list.find((b) => b[0] === id);
+      return { background, color };
+    }
+    // Las demás propuestas conservan su burbuja.
+    const background = mode === 'dark' ? '#4A1BAB' : '#DAC8F5';
     const text = colors(state).text;
-    return { background, color: id === 'default' && ratio(background, text) >= 4.5 ? text : readableOn(background) };
+    return { background, color: ratio(background, text) >= 4.5 ? text : readableOn(background) };
   };
+
+  /** Paleta Suave o Pastel de la identidad, en su versión normal o de «Alto». */
+  const brandPalette = (state, id = state.palette) =>
+    IDENTITIES[state.identity]?.palettes[id]?.[highLight(state) ? 'high' : 'normal'];
 
   function colors(state) {
     const mode = scheme(state);
     const dark = mode === 'dark';
-    const palette = PALETTES[state.palette];
+    const identity = IDENTITIES[state.identity];
     const base = { ...BASE[mode], link: '#D4009A', accent: dark ? '#E566C2' : '#D4009A', header: BASE[mode].bg };
-    if (state.palette !== 'original') {
+    const palette = brandPalette(state);
+    if (palette) {
       const c = palette[mode];
-      Object.assign(base, c, { line: c.divider, table: c.paper, header: c.paper, sidebar: c.bg, link: dark ? '#F690D8' : '#A40078' });
-      base.accent = base.link;
-    }
-    if (state.tone === 'distinct') {
-      base.sidebar = state.palette === 'original' ? (dark ? '#1A2335' : '#ECEEF3') : palette[mode].sidebar;
-      base.line = state.palette === 'original' ? (dark ? '#34405A' : '#C9CFDA') : palette[mode].outline;
-      base.accent = dark ? '#F690D8' : '#A40078';
-    }
-    if (state.contrast !== 'normal') {
-      Object.assign(base, LEVELS[state.contrast][mode]);
-      base.line = base.divider;
+      const accent = palette.accent[mode];
+      Object.assign(base, {
+        bg: c.bg, paper: c.paper, neutral: c.neutral, divider: c.divider, outline: c.outline, text: c.text,
+        sec: c.textSecondary, ter: c.textTertiary, line: c.divider, table: c.paper, header: c.paper,
+        sidebar: c.bg, link: accent, accent,
+      });
+    } else if (identity) {
+      base.link = base.accent = dark ? identity.accentDark : identity.seed;
+      if (highLight(state)) base.bg = base.header = HIGH_BG;
     }
     return base;
   }
 
   const sidebarColors = (state, c) => {
     if (state.tone !== 'contrast') return { bg: c.sidebar, text: c.sec, strong: c.text, line: c.line, accent: c.accent };
-    const level = state.contrast !== 'normal' ? LEVELS[state.contrast].dark : null;
     return {
-      bg: state.palette === 'original' ? '#0D1524' : PALETTES[state.palette].menu,
-      text: level ? level.sec : '#CDD5E2', strong: '#FFFFFF', line: level ? level.divider : '#1F2D40',
-      accent: level ? level.accent : '#E566C2',
+      bg: brandPalette(state)?.menu || '#0D1524', text: '#CDD5E2', strong: '#FFFFFF', line: '#1F2D40',
+      accent: IDENTITIES[state.identity]?.accentDark || '#E566C2',
     };
   };
 
@@ -127,11 +105,13 @@
     const bubble = bubbleColors(state);
     const vars = {
       bg: c.bg, paper: c.paper, neutral: c.neutral, divider: c.divider, outline: c.outline, text: c.text, sec: c.sec, ter: c.ter,
-      link: c.link, table: c.table, header: c.header, accent: scheme(state) === 'dark' ? '#E566C2' : c.accent,
+      link: c.link, table: c.table, header: c.header, accent: c.accent,
       'side-bg': side.bg, 'side-text': side.text, 'side-strong': side.strong, 'side-line': side.line, 'side-accent': side.accent,
       'bubble-bg': bubble.background, 'bubble-text': bubble.color,
+      ...(state.identity && { brand: c.accent, 'on-brand': readableOn(c.accent) }),
     };
     Object.entries(vars).forEach(([k, v]) => node.style.setProperty(`--${k}`, v));
+    if (state.identity) node.dataset.identity = state.identity;
     node.dataset.mode = scheme(state);
     node.dataset.contrast = state.contrast;
     node.dataset.tone = state.tone;
@@ -143,13 +123,16 @@
   };
 
   /* ---------- Piezas ---------- */
-  const logo = (dark) => el('img', { class: 'logo', src: `proto/logo-${dark ? 'dark' : 'light'}.png`, alt: 'KRNL' });
+  const logo = (dark, identity) => {
+    const brand = IDENTITIES[identity];
+    return el('img', { class: 'logo', src: brand?.logo || `proto/logo-${dark ? 'dark' : 'light'}.png`, alt: brand?.name || 'KRNL' });
+  };
   const avatar = (cls = '') => el('span', { class: `avatar ${cls}` }, 'A');
   const badge = (n, cls) => el('span', { class: `badge ${cls}` }, n);
 
   const topbar = (state) =>
     el('header', { class: 'topbar' },
-      logo(scheme(state) === 'dark'),
+      logo(scheme(state) === 'dark', state.identity),
       el('nav', {},
         el('span', { class: 'top-link' }, icon('dashboard', 15), 'Dashboard'),
         el('span', { class: `top-link ${state.screen === 'appearance' ? '' : 'on'}` }, icon('chat', 15), 'Chat'),
@@ -169,7 +152,7 @@
     const current = ctx.preview ? 0 : 1;
     return el('div', { class: 'side-full' },
       el('div', { class: 'side-head' },
-        integrated ? logo(scheme(state) === 'dark' || state.tone === 'contrast') : el('span'),
+        integrated ? logo(scheme(state) === 'dark' || state.tone === 'contrast', state.identity) : el('span'),
         el('div', {}, btn('Buscar conversaciones', 'ib', icon('search')), btn(ctx.open ? 'Contraer menú lateral' : 'Expandir menú lateral', 'ib', icon('panel'), ctx.toggle))),
       integrated && el('div', { class: 'side-group primary' }, PRIMARY.map(([i, l]) => row(i, l, { on: l === 'Chat', tail: l === 'Workspace' && badge('5', 'red') }))),
       el('div', { class: 'side-group' }, SECTIONS.map(([i, l]) => row(i, l, { cls: l === 'Nuevo chat' ? 'new' : '', tail: l === 'Canvas' && !ctx.preview && badge('2', 'pink') }))),
@@ -411,5 +394,5 @@
     return api;
   }
 
-  window.KRNL = { create, el, icon, btn, avatar, badge, logo, paint, PALETTES, PRESETS, BASE, LEVELS, bubbleColors, DEFAULTS };
+  window.KRNL = { create, el, icon, btn, avatar, badge, logo, paint, BASE, HIGH_BG, readableOn, bubbleColors, DEFAULTS };
 })();
