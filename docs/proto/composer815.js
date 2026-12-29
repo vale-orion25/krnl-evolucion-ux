@@ -405,7 +405,7 @@
           el('button', { type: 'button', onclick },
             mark,
             el('span', { class: 'x-text' },
-              el('b', {}, title, tag && el('em', {}, tag), isCurrent && el('em', { class: 'now' }, 'Actual')),
+              el('b', {}, title, tag && el('em', { class: `s-${tag.toLowerCase()}` }, tag), isCurrent && el('em', { class: 'now' }, 'Actual')),
               el('small', { class: 'one' }, meta))),
           fav || el('span'));
       const empty = (text, clear) =>

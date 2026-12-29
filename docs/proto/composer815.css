@@ -189,3 +189,6 @@
 .k .x-star { color: #6b7280; }
 .k .x-star.on { color: var(--brand, #d4009a); }
 .x-star.on svg { fill: none; }
+.x815 em.s-borrador { background: rgb(107 122 146 / 16%); color: #4a5568; }
+.x815 em.s-qa { background: rgb(37 99 235 / 16%); color: #1d4ed8; }
+.x815 em.s-pendiente { background: rgb(202 138 4 / 16%); color: #a16207; }
