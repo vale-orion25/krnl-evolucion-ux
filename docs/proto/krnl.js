@@ -389,6 +389,24 @@
       peek: setPeek,
       fit,
     };
+    if (state.identity && !options.preview) {
+      // La identidad elegida vale para todas las pantallas de Apariencia, también las ya abiertas.
+      window.KRNL_IDENTITY = window.KRNL_IDENTITY || state.identity;
+      state.identity = window.KRNL_IDENTITY;
+      let pending;
+      const apply = () => {
+        const scroll = canvas.querySelector('.ap')?.scrollTop;
+        ctx.scroll = ctx.scroll || scroll;
+        api.set({ identity: pending });
+        pending = undefined;
+      };
+      window.addEventListener('krnl-identity', (e) => {
+        window.KRNL_IDENTITY = pending = e.detail;
+        // Una pantalla oculta se pone al día al volver a verse, sin perder su posición.
+        if (!window.ResizeObserver || host.clientWidth) apply();
+      });
+      if (window.ResizeObserver) new ResizeObserver(() => pending && host.clientWidth && apply()).observe(host);
+    }
     resetSidebar();
     render();
     return api;

@@ -74,12 +74,13 @@
         return thumb({ ...p.light, sec: p.light.textSecondary }, { accent: p.accent.light, lifted: high });
       };
 
-      const select = el('select', { class: 'ap-identity', 'aria-label': 'Identidad de ejemplo', title: 'Identidad de ejemplo', 'data-key': 'identity' },
+      const select = el('select', { class: 'ap-identity', autocomplete: 'off', 'aria-label': 'Identidad de ejemplo', title: 'Identidad de ejemplo', 'data-key': 'identity' },
         Object.entries(IDENTITIES).map(([id, item]) => el('option', { value: id, selected: id === state.identity }, item.name)));
       select.addEventListener('change', () => {
         ctx.scroll = root.scrollTop;
         ctx.focus = 'identity';
-        api.set({ identity: select.value });
+        // Una sola identidad para toda la presentación: «Apariencia» y «Color de burbujas».
+        window.dispatchEvent(new window.CustomEvent('krnl-identity', { detail: select.value }));
       });
 
       const chosen = ctx.draft.bubble.id;
@@ -101,10 +102,7 @@
           el('div', { class: 'ap-row' }, el('h3', {}, 'Personalización de colores'), select),
           el('div', { class: 'ap-sec' },
             el('small', { class: 'ap-label' }, 'Identidad corporativa'),
-            el('div', { class: 'ap-row' },
-              window.KRNL.logo(mode === 'dark', state.identity),
-              el('span', { role: 'img', 'aria-label': `Colores corporativos: ${identity.dots.join(', ')}` }, dots(identity.dots))),
-            identity.note && el('small', { class: 'ap-label' }, identity.note)),
+            el('div', {}, window.KRNL.logo(mode === 'dark', state.identity))),
           el('div', { class: 'ap-sec' },
             el('h3', { class: 'ap-sub' }, 'Paleta de la interfaz'),
             choices('palette', [['original', 'Predeterminada'], ['soft', 'Suave'], ['pastel', 'Pastel']].map(([id, name]) => {

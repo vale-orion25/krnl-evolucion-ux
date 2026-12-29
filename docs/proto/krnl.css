@@ -100,8 +100,8 @@
 .round:hover:not(:disabled) { background: color-mix(in srgb, var(--text) 7%, transparent); }
 .k .round.plus { border: 1px solid var(--outline); color: var(--text); }
 .k .round.send { background: var(--brand, #d4009a); color: var(--on-brand, #fff); }
-.k .round.send:disabled { background: rgb(212 0 154 / 12%); color: rgb(212 0 154 / 50%); }
-.k[data-mode='dark'] .round.send:disabled { background: rgb(212 0 154 / 20%); color: rgb(229 102 194 / 70%); }
+.k .round.send:disabled { background: color-mix(in srgb, var(--brand, #d4009a) 12%, transparent); color: color-mix(in srgb, var(--brand, #d4009a) 50%, transparent); }
+.k[data-mode='dark'] .round.send:disabled { background: color-mix(in srgb, var(--brand, #d4009a) 20%, transparent); color: color-mix(in srgb, var(--brand, #e566c2) 70%, transparent); }
 .selector { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px; border: 1px solid var(--outline); border-radius: 8px; white-space: nowrap; }
 .selector b { font-size: 13px; font-weight: 500; }
 .selector small { font-size: 12px; color: var(--sec); margin-left: -4px; }
@@ -111,16 +111,16 @@
 .menu { position: absolute; left: 12px; bottom: 8px; width: 340px; max-height: 380px; overflow-y: auto; background: var(--paper); border: 1px solid var(--divider); border-radius: 16px; box-shadow: 0 20px 48px rgb(17 24 39 / 16%); z-index: 6; font-size: 13px; line-height: 19px; }
 .menu-item { display: flex; align-items: center; gap: 44px; padding: 11px 16px; border-bottom: 1px solid var(--divider); cursor: pointer; }
 .menu-title { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-bottom: 1px solid var(--divider); font-size: 11px; font-weight: 500; }
-.count { padding: 0 7px; border-radius: 999px; background: rgb(212 0 154 / 10%); color: var(--brand, #d4009a); font-size: 10.5px; font-weight: 600; }
+.count { padding: 0 7px; border-radius: 999px; background: color-mix(in srgb, var(--brand, #d4009a) 10%, transparent); color: var(--brand, #d4009a); font-size: 10.5px; font-weight: 600; }
 .menu-sub { padding: 8px 16px 4px; font-size: 11px; font-weight: 500; text-transform: uppercase; color: var(--ter); }
 .conn { display: flex; align-items: center; gap: 10px; margin: 0 6px 4px; padding: 7px 10px; border-radius: 12px; color: var(--sec); }
-.conn.on { background: rgb(212 0 154 / 4%); }
+.conn.on { background: color-mix(in srgb, var(--brand, #d4009a) 4%, transparent); }
 .conn > div { flex: 1; min-width: 0; }
 .conn p { display: flex; align-items: center; gap: 6px; }
 .conn b { font-size: 12.5px; font-weight: 600; color: var(--text); }
 .conn.on b { color: var(--brand, #d4009a); }
 .conn small { display: block; font-size: 11px; line-height: 14px; color: var(--ter); }
-.conn-ic { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: rgb(212 0 154 / 16%); color: var(--brand, #d4009a); flex: none; }
+.conn-ic { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: color-mix(in srgb, var(--brand, #d4009a) 16%, transparent); color: var(--brand, #d4009a); flex: none; }
 .conn-ic.fail { background: color-mix(in srgb, var(--text) 5%, transparent); color: #b7791f; }
 .conn em { font-style: normal; font-size: 11.25px; font-weight: 600; padding: 0 6px; border-radius: 6px; white-space: nowrap; }
 .conn em.ok { color: #15803d; background: rgb(22 163 74 / 16%); }
@@ -138,7 +138,7 @@
 .home { position: relative; width: 762px; margin: auto; display: flex; flex-direction: column; align-items: center; text-align: center; padding-bottom: 16px; }
 .home .composer { text-align: left; margin-top: 28px; }
 .home > :not(.glow) { position: relative; }
-.glow { position: absolute; inset: -120px 0 -40px; background: radial-gradient(closest-side, rgb(212 0 154 / 12%), rgb(94 36 213 / 8%) 38%, transparent 100%); pointer-events: none; }
+.glow { position: absolute; inset: -120px 0 -40px; background: radial-gradient(closest-side, color-mix(in srgb, var(--brand, #d4009a) 12%, transparent), rgb(94 36 213 / 8%) 38%, transparent 100%); pointer-events: none; }
 .hello { font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ter); margin-bottom: 12px !important; }
 .home h2 { font-size: 33.75px; line-height: 40.5px; font-weight: 800; background: linear-gradient(135deg, var(--brand, #d4009a), #5e24d5); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 12px; }
 .home h2 + p { font-size: 14px; color: var(--sec); }
