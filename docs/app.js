@@ -7,7 +7,7 @@
       if (k.startsWith('on')) node.addEventListener(k.slice(2), v);
       else if (v !== false && v != null) node.setAttribute(k, v === true ? '' : v);
     });
-    node.append(...children.flat().filter((c) => c != null && c !== false));
+    node.append(...children.flat(2).filter((c) => c != null && c !== false));
     return node;
   };
 
@@ -181,14 +181,6 @@
     return el('p', { class: `status ${group.id}` }, el('b', {}, group.label), ` · ${group.detail} `, item.prs.map(prLink));
   };
 
-  /* Fundamento de una decisión, a todo el ancho bajo la propuesta. */
-  const rationale = (why, id) =>
-    el('section', { class: 'why', 'aria-labelledby': `why-${id}` },
-      el('h2', { id: `why-${id}` }, why.title),
-      why.text.map((t) => el('p', {}, t)),
-      el('h3', {}, why.cost[0]),
-      el('p', {}, why.cost[1]));
-
   /* Nota de usabilidad: se puede cerrar y volver a mostrar. */
   const insight = (note, id) => {
     const bodyId = `insight-${id}`;
@@ -199,18 +191,27 @@
     };
     const close = el('button', { type: 'button', class: 'insight-close', 'aria-label': 'Cerrar la nota Fundamento de usabilidad', title: 'Cerrar', onclick: () => toggle(false, true) }, '×');
     const reopen = el('button', { type: 'button', class: 'insight-open', 'aria-controls': bodyId, hidden: true, onclick: () => toggle(true, true) }, 'Ver fundamento de usabilidad');
-    const card = el('aside', { class: 'insight', id: bodyId, 'aria-labelledby': `${bodyId}-title`, onkeydown: (e) => {
+    const card = el('aside', { class: note.paragraphs ? 'insight full' : 'insight', id: bodyId, 'aria-labelledby': `${bodyId}-title`, onkeydown: (e) => {
       if (e.key !== 'Escape') return;
       e.preventDefault();
       toggle(false, true);
     } },
       close,
-      el('h3', { id: `${bodyId}-title` }, 'Fundamento de usabilidad'),
-      el('p', {}, note.text),
-      el('p', { class: 'insight-label' }, 'Cómo aplicamos las heurísticas de Nielsen'),
-      el('ul', {}, note.heuristics.map(([n, name, apply]) => el('li', {}, el('b', {}, `${n}. ${name}.`), ` ${apply}`))),
-      el('p', { class: 'insight-label' }, 'Por validar con usuarios'),
-      el('p', {}, note.pending),
+      el('h3', { id: `${bodyId}-title` }, note.title || 'Fundamento de usabilidad'),
+      note.paragraphs
+        ? [
+          note.paragraphs.map((t) => el('p', {}, t)),
+          el('ul', {}, note.principles.map(([name, apply]) => el('li', {}, el('b', {}, `${name}:`), ` ${apply}`))),
+          el('p', { class: 'insight-conclusion' }, note.conclusion),
+          el('p', {}, note.disclaimer),
+        ]
+        : [
+          el('p', {}, note.text),
+          el('p', { class: 'insight-label' }, 'Cómo aplicamos las heurísticas de Nielsen'),
+          el('ul', {}, note.heuristics.map(([n, name, apply]) => el('li', {}, el('b', {}, `${n}. ${name}.`), ` ${apply}`))),
+          el('p', { class: 'insight-label' }, 'Por validar con usuarios'),
+          el('p', {}, note.pending),
+        ],
       el('p', { class: 'insight-sources' }, 'Nielsen Norman Group, en inglés:', note.sources.map(([name, href]) =>
         el('a', { href, target: '_blank', rel: 'noopener noreferrer' }, name))));
     return el('div', { class: 'insight-slot' }, card, reopen);
@@ -234,8 +235,7 @@
           el('div', { class: 'block' },
             block.heading && el('h3', {}, block.heading),
             block.text && el('p', { class: 'intro' }, block.text),
-            renderers[block.type](block))),
-        item.rationale && rationale(item.rationale, item.id)));
+            renderers[block.type](block)))));
 
   const tablist = document.getElementById('tabs');
   const host = document.getElementById('panels');
