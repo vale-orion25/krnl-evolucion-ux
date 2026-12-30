@@ -3,7 +3,7 @@
 (() => {
   const { el, btn, BASE, HIGH_BG, readableOn } = window.KRNL;
   const IDENTITIES = window.KRNL_IDENTITIES;
-  const KEYS = ['mode', 'nav', 'palette', 'tone', 'contrast', 'bubble'];
+  const KEYS = ['mode', 'nav', 'opening', 'palette', 'tone', 'contrast', 'bubble'];
   const pick = (state) => Object.fromEntries(KEYS.map((k) => [k, state[k]]));
   const BUBBLES = { 'tone-1': 'Muy tenue', 'tone-2': 'Tenue', 'tone-3': 'Medio', default: 'Corporativo', 'tone-5': 'Oscuro', gris: 'Gris neutro' };
   const MENU = '#0D1524';
@@ -43,10 +43,14 @@
       el('div', { class: `ap-options ${cls}`, role: 'radiogroup', 'aria-label': label },
         list.map(([value, name, extra, swatches]) => {
           const on = ctx.draft[key] === value;
+          // En las filas de tres la marca va sobre la miniatura y el nombre queda igual en todas.
+          const grid = cls === 'pal';
           return el('button', { type: 'button', role: 'radio', 'aria-checked': String(on), class: on ? 'on' : '', 'data-key': `${key}-${value}`, onclick: () => change({ [key]: value }) },
-            render(value), swatches && dots(swatches), el('span', {}, on ? `✓ ${name}` : name), extra && el('small', {}, extra));
+            grid ? el('span', { class: 'shot' }, render(value), on && el('i', { class: 'check', 'aria-hidden': 'true' }, '✓')) : render(value),
+            swatches && dots(swatches), el('span', { class: 'name' }, on && !grid ? [el('span', { 'aria-hidden': 'true' }, '✓ '), name] : name), extra && el('small', {}, extra));
         }));
 
+    const effect = (key, texts) => el('p', { class: 'ap-effect', role: 'status' }, texts[ctx.draft[key]]);
     const card = (title, text, ...content) =>
       el('section', { class: 'ap-card' }, el('h3', {}, title), text && el('p', {}, text), content);
 
@@ -97,7 +101,8 @@
             render: (v) => (v === 'system'
               ? el('span', { class: 'thumb-split' }, thumb(plain('light'), { accent: identity.seed }), thumb(plain('dark'), { accent: identity.accentDark }))
               : thumb(plain(v), { accent: v === 'dark' ? identity.accentDark : identity.seed })),
-          })),
+          }),
+          effect('mode', { light: 'Fondo claro, cómodo en espacios iluminados.', dark: 'Fondo oscuro que reduce el brillo.', system: 'Sigue la configuración de tu equipo.' })),
         el('section', { class: 'ap-card ap-colors' },
           el('div', { class: 'ap-row' }, el('h3', {}, 'Personalización de colores'), select),
           el('div', { class: 'ap-sec' },
@@ -116,15 +121,22 @@
                 { role: 'radio', 'aria-checked': String(chosen === id), style: `background:${background};color:${color}`, 'data-key': `bubble-${id}` }))),
             el('small', { class: 'ap-label' }, BUBBLES[chosen])),
           el('p', { class: 'ap-hint' }, 'Ambas se guardan solo en este navegador.')),
-        card('Navegación del chat', 'Solo cambia las conversaciones activas, en pantallas grandes. Se guarda en este navegador con Guardar cambios.',
+        card('Navegación del chat', 'Solo cambia el Chat, en pantallas grandes. Se guarda en este navegador con Guardar cambios.',
           choices('nav', [
-            ['classic', 'Clásica', 'Barra superior y menú lateral, como en el inicio del chat.'],
-            ['integrated', 'Integrada', 'En la conversación, sin barra superior: el menú lateral se abre con el cursor, su botón o el teclado.'],
-          ], { label: 'Navegación del chat', render: (v) => navThumb(v === 'integrated'), cls: 'nav' })),
+            ['classic', 'Clásica', 'Barra superior y menú lateral, como hoy.'],
+            ['integrated', 'Integrada', 'En el Chat, sin barra superior: sus accesos pasan al menú lateral.'],
+          ], { label: 'Navegación del chat', render: (v) => navThumb(v === 'integrated'), cls: 'nav' }),
+          ctx.draft.nav === 'integrated' && el('h3', { class: 'ap-sub' }, 'Cómo se abre el menú'),
+          ctx.draft.nav === 'integrated' && choices('opening', [
+            ['manual', 'Manual', 'Con su ícono.'],
+            ['hover', 'Automático', 'Al pasar el cursor. En pantallas táctiles se usa el ícono.'],
+          ], { label: 'Cómo se abre el menú', render: () => null, cls: 'opening' })),
         card('Estilo del menú', 'Se guarda en tu cuenta.',
-          choices('tone', [['blend', 'Integrado'], ['contrast', 'Contrastado']], { label: 'Estilo del menú', render: menuThumb })),
+          choices('tone', [['blend', 'Integrado'], ['contrast', 'Contrastado']], { label: 'Estilo del menú', render: menuThumb }),
+          effect('tone', { blend: 'El menú se funde con la página para una vista más serena.', contrast: 'Un menú oscuro que separa la navegación de tu trabajo.' })),
         mode === 'light' && card('Contraste', 'Solo en tema claro. Se guarda en tu cuenta.',
-          choices('contrast', [['normal', 'Normal'], ['high', 'Alto', 'Fondo de página más oscuro, para que destaquen las tarjetas.']], { label: 'Contraste', render: contrastThumb })));
+          choices('contrast', [['normal', 'Normal'], ['high', 'Alto']], { label: 'Contraste', render: contrastThumb }),
+          effect('contrast', { normal: 'El fondo de página habitual.', high: 'Un fondo de página más oscuro, para que destaquen las tarjetas.' })));
       // Los controles de la página usan el color corporativo guardado.
       root.style.setProperty('--sel', `var(--brand, ${identity.seed})`);
     };
@@ -138,7 +150,7 @@
       root.scrollTop = scroll;
       const target = key && cards.querySelector(`[data-key="${key}"]`);
       target?.focus({ preventScroll: true });
-      status.textContent = dirty() ? 'Cambios sin guardar' : 'Nada cambia en KRNL hasta que pulses Guardar cambios.';
+      status.textContent = dirty() ? 'Tienes cambios sin guardar' : 'Nada cambia en KRNL hasta que pulses Guardar cambios.';
     };
 
     const status = el('span', { role: 'status' });
@@ -160,7 +172,7 @@
     };
 
     draw();
-    status.textContent = dirty() ? 'Cambios sin guardar' : 'Nada cambia en KRNL hasta que pulses Guardar cambios.';
+    status.textContent = dirty() ? 'Tienes cambios sin guardar' : 'Nada cambia en KRNL hasta que pulses Guardar cambios.';
     save.disabled = cancel.disabled = !dirty();
     // Al cambiar de identidad o guardar se vuelve a dibujar: se conserva la posición.
     const { scroll, focus } = ctx;

@@ -35,6 +35,13 @@ body.has-max { overflow: hidden; }
 .part .gain { font-weight: 400; }
 .limit { margin: 24px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 .block + .block { margin-top: 48px; }
+.ap-options.opening button { border: 2px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+.ap-options.opening button.on { border-color: var(--brand, #d4009a); }
+.ap-options.pal > button { align-items: center; text-align: center; }
+.ap-options.pal .shot { position: relative; display: block; width: 112px; }
+.ap-options.pal .check { position: absolute; top: 4px; right: 4px; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--sel, #d4009a); color: var(--on-brand, #fff); font-size: 11px; font-style: normal; }
+.ap-options.pal > button.on .name { font-weight: 600; }
+.ap .ap-card > p.ap-effect { margin: 12px 0 0; min-height: 19px; }
 .block > h3 { font-size: 1.1rem; color: var(--navy); margin: 0 0 4px; }
 .intro { margin: 0 0 14px; font-size: 0.88rem; color: var(--muted); }
 

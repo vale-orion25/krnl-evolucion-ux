@@ -118,7 +118,7 @@
   };
 
   const DEFAULTS = {
-    screen: 'chat', view: 'conversation', nav: 'classic', mode: 'light', palette: 'original', tone: 'blend',
+    screen: 'chat', view: 'conversation', nav: 'classic', opening: 'manual', mode: 'light', palette: 'original', tone: 'blend',
     contrast: 'normal', bubble: { id: 'default' },
   };
 
@@ -147,7 +147,7 @@
     el('div', { class: `row ${on ? 'on' : ''} ${cls}`, tabindex: 0, title: label }, icon(name), el('span', {}, label), tail);
 
   const fullSidebar = (state, ctx) => {
-    const integrated = state.nav === 'integrated' && state.view === 'conversation';
+    const integrated = state.nav === 'integrated' && ['home', 'conversation'].includes(state.view);
     const list = ctx.preview ? PREVIEW_RECENTS : recents;
     const current = ctx.preview ? 0 : 1;
     return el('div', { class: 'side-full' },
@@ -164,7 +164,7 @@
   };
 
   const rail = (state, ctx) => {
-    const integrated = state.nav === 'integrated' && state.view === 'conversation';
+    const integrated = state.nav === 'integrated' && ['home', 'conversation'].includes(state.view);
     const item = (name, label, extra = {}) =>
       btn(label, `ib ${extra.cls || ''}`, [icon(name), extra.badge], extra.onclick);
     return el('div', { class: 'side-rail' },
@@ -332,15 +332,17 @@
       },
     };
     const resetSidebar = () => {
-      ctx.open = state.view === 'home' || Boolean(options.preview);
+      // En automático el menú parte contraído, también en el inicio y en la vista previa.
+      const restsClosed = integrated() && state.opening === 'hover';
+      ctx.open = !restsClosed && (state.view === 'home' || Boolean(options.preview));
       ctx.peek = false;
     };
 
     let aside;
     let body;
-    // La navegación integrada solo rige en conversaciones activas; el inicio es siempre clásico.
-    const integrated = () => state.nav === 'integrated' && state.view === 'conversation';
-    const canPeek = () => integrated() && !ctx.open;
+    // La navegación integrada rige en todo el Chat: inicio y conversaciones.
+    const integrated = () => state.nav === 'integrated' && ['home', 'conversation'].includes(state.view);
+    const canPeek = () => integrated() && state.opening === 'hover' && !ctx.open;
     const setPeek = (value) => {
       if (value === ctx.peek || (value && !canPeek())) return;
       ctx.peek = value;
@@ -398,7 +400,7 @@
         return state;
       },
       set(patch) {
-        const moved = ('view' in patch && patch.view !== state.view) || ('nav' in patch && patch.nav !== state.nav);
+        const moved = ('view' in patch && patch.view !== state.view) || ('nav' in patch && patch.nav !== state.nav) || ('opening' in patch && patch.opening !== state.opening);
         state = { ...state, ...patch };
         if ('view' in patch) {
           ctx.fresh = false;
