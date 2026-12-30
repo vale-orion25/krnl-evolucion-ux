@@ -166,9 +166,14 @@ Object.assign(window.SHOWCASE_CONTENT.find((d) => d.id === 'navegacion'), {
     closing: 'La navegación debe estar disponible cuando la necesitamos, no ocupar el espacio de lo que estamos haciendo.',
   },
   insight: {
-    paragraphs: ['Solo en conversaciones, porque ahí se lee y trabaja con la IA. Nuestra lectura de Nielsen:'],
+    paragraphs: [
+      'En una conversación la prioridad es leer, analizar y trabajar con la IA: ahí cada espacio cuenta.',
+      'En el inicio del Chat, Dashboard, Workspace, Agentes y Administración se explora y gestiona. No hemos identificado esa necesidad en ellos: extender el cambio solo por uniformidad sumaría adaptación y riesgo.',
+      'Nuestra interpretación de las heurísticas de Nielsen:',
+    ],
+    conclusion: 'La navegación clásica sigue predeterminada. La integrada es opcional, reversible y se configura desde Apariencia.',
     principles: [
-      ['Control y libertad (Nielsen 3)', 'se activa y se desactiva cuando se quiera.'],
+      ['Control y libertad (Nielsen 3)', 'se activa o se revierte cuando se quiera.'],
       ['Consistencia y estándares (Nielsen 4)', 'mismos accesos y funciones, con otra distribución.'],
       ['Flexibilidad y eficiencia (Nielsen 7)', 'cada persona elige cómo navegar.'],
     ],
