@@ -91,7 +91,9 @@
 
     const draw = () => {
       const mode = ctx.draft.mode === 'system' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : ctx.draft.mode;
-      const own = mode === 'dark' ? identity.accentDark : identity.seed;
+      // En oscuro KRNL conserva su color corporativo, como la aplicación.
+      const dark = state.identity === 'krnl' ? identity.seed : identity.accentDark;
+      const own = mode === 'dark' ? dark : identity.seed;
       const plain = (scheme, high) => ({ ...BASE[scheme], sidebar: BASE[scheme].paper, ...(high && { bg: HIGH_BG }) });
       /** Colores de una paleta en el tema que se ve. */
       const paletteOf = (id) => {
@@ -129,8 +131,8 @@
 
       const theme = card('Tema', 'Claro u oscuro. Se guarda en tu cuenta.',
         choices('mode', 'Tema', [['light', 'Claro'], ['dark', 'Oscuro'], ['system', 'Sistema']], (v) => (v === 'system'
-          ? el('span', { class: 'split' }, thumb(plain('light'), { accent: identity.seed }), thumb(plain('dark'), { accent: identity.accentDark }))
-          : thumb(plain(v), { accent: v === 'dark' ? identity.accentDark : identity.seed })), 3),
+          ? el('span', { class: 'split' }, thumb(plain('light'), { accent: identity.seed }), thumb(plain('dark'), { accent: dark }))
+          : thumb(plain(v), { accent: v === 'dark' ? dark : identity.seed })), 3),
         effect('mode', { light: 'Fondo claro, cómodo en espacios iluminados.', dark: 'Fondo oscuro que reduce el brillo.', system: 'Sigue la configuración de tu equipo.' }));
 
       const colors = el('section', { class: 'ap-card', 'aria-label': 'Personalización de colores' },
@@ -173,7 +175,11 @@
         contrast,
       ].filter(Boolean));
       // Los controles de la página usan el color corporativo guardado.
-      root.style.setProperty('--sel', `var(--brand, ${identity.seed})`);
+      root.style.setProperty('--sel', state.identity === 'krnl' ? identity.seed : `var(--brand, ${identity.seed})`);
+      if (state.identity === 'krnl') {
+        root.style.setProperty('--brand', identity.seed);
+        root.style.setProperty('--on-brand', '#FFFFFF');
+      }
     };
 
     const update = () => {

@@ -11,7 +11,9 @@
 .k .ap-page { padding: 32px 58px 24px; }
 .k .ap h1 { font-size: 18.75px; font-weight: 600; line-height: 26.25px; }
 .k .ap .ap-lead { margin: 4px 0 24px; font-size: 13px; line-height: 16.25px; color: #676e7a; }
-.k[data-mode='dark'] .ap .ap-lead { color: var(--sec); }
+.k[data-mode='dark'] .ap .ap-lead { color: #9aa6b9; }
+/* El menú lateral usa el tono claro del color en oscuro. */
+.k[data-mode='dark'] .ap-nav > span.on { color: #e566c2; background: rgb(229 102 194 / 12%); }
 .k .ap-cols { display: grid; grid-template-columns: 408px minmax(0, 1fr); gap: 24px; align-items: start; }
 .k .ap-cards { display: flex; flex-direction: column; gap: 24px; }
 .k .ap-group { display: flex; flex-direction: column; gap: 12px; }
@@ -74,11 +76,11 @@
 .k .dt-cursor svg { display: block; width: 18px; height: 18px; }
 
 /* Burbujas. */
-.k .ap-restore { padding: 4px 8px; border-radius: 8px; font-size: 12px; font-weight: 600; line-height: 17.14px; color: var(--sec); }
+.k .ap-restore { height: 28px; padding: 4px 8px; border-radius: 8px; font-size: 12px; font-weight: 600; line-height: 17.14px; color: var(--sec); }
 .k .ap-restore:disabled { color: rgb(107 122 146 / 80%); cursor: default; }
 .k .ap-bubbles { display: flex; margin: 8px 0 0 -4px; }
 .k .ap-bubbles > button { width: 36px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 50%; }
-.k .ap-bubbles i { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgb(145 158 171 / 60%); }
+.k .ap-bubbles i { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgb(145 158 171 / 80%); }
 .k .ap-bubbles > button.on i { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--sel); }
 .k .ap-bubbles .check svg { display: block; width: 16px; height: 16px; }
 .k .ap-bubble-name { margin-top: 8px; }
