@@ -162,16 +162,20 @@ Object.assign(window.SHOWCASE_CONTENT.find((d) => d.id === 'navegacion'), {
     lead: 'Cuando conversamos con KRNL, nuestro foco está en las respuestas, el análisis de información y la creación de contenido. La interfaz debe acompañar esa experiencia, sin competir por nuestra atención.',
     problem: 'Durante una conversación, la navegación ocupa espacio que podría destinarse a la lectura y al trabajo con las respuestas de la IA.',
     solution: 'Incorporar una navegación integrada y opcional, exclusivamente dentro de las conversaciones, que permita aprovechar mejor el espacio sin perder el acceso a las funcionalidades existentes.',
+    why: {
+      title: '¿Por qué solo dentro de las conversaciones?',
+      text: [
+        'En Dashboard, Workspace y Administración, la navegación permite explorar y gestionar distintos módulos.',
+        'Dentro de una conversación, la prioridad es leer, analizar y trabajar con la IA. Por eso tiene sentido recuperar espacio en ese contexto, sin modificar innecesariamente el resto de KRNL.',
+      ],
+      strong: 'La navegación clásica se mantiene por defecto.',
+      after: 'Cada usuario decide si quiere activar o desactivar la experiencia integrada desde Apariencia.',
+    },
     benefits: ['Mayor espacio para las respuestas.', 'Menos distracciones y mayor foco.', 'Una experiencia de lectura más cómoda.', 'Libertad para elegir cómo navegar.'],
     closing: 'La navegación debe estar disponible cuando la necesitamos, no ocupar el espacio de lo que estamos haciendo.',
   },
   insight: {
-    paragraphs: [
-      'En una conversación la prioridad es leer, analizar y trabajar con la IA: ahí cada espacio cuenta.',
-      'En el inicio del Chat, Dashboard, Workspace, Agentes y Administración se explora y gestiona. No hemos identificado esa necesidad en ellos: extender el cambio solo por uniformidad sumaría adaptación y riesgo.',
-      'Nuestra interpretación de las heurísticas de Nielsen:',
-    ],
-    conclusion: 'La navegación clásica sigue predeterminada. La integrada es opcional, reversible y se configura desde Apariencia.',
+    paragraphs: ['Nuestra interpretación de las heurísticas de Nielsen:'],
     principles: [
       ['Control y libertad (Nielsen 3)', 'se activa o se revierte cuando se quiera.'],
       ['Consistencia y estándares (Nielsen 4)', 'mismos accesos y funciones, con otra distribución.'],

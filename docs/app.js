@@ -229,6 +229,7 @@
       el('p', { class: 'say' }, s.problem),
       label('Solución'),
       el('p', { class: 'say' }, s.solution),
+      s.why && [label(s.why.title), s.why.text.map((t) => el('p', { class: 'say' }, t)), el('p', { class: 'say' }, el('strong', {}, s.why.strong), ` ${s.why.after}`)],
       label('Beneficios'),
       el('ul', { class: 'benefits' }, s.benefits.map((t) => el('li', {}, t))),
       el('p', { class: 'closing' }, el('strong', {}, s.closing)),
