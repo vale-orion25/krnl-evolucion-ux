@@ -96,7 +96,7 @@ const EXPLAIN = {
 /* Nota «Fundamento de usabilidad» de cada iniciativa. */
 EXPLAIN.navegacion.insight = {"title": "¿Por qué solamente en las conversaciones?", "paragraphs": ["La consistencia no implica que todas las pantallas tengan una distribución idéntica.", "En el inicio del Chat, Dashboard, Workspace, Agentes y Administración se explora, navega y gestiona. En una conversación, la prioridad es leer, analizar e interactuar con la IA.", "Cambiar toda la plataforma solo por uniformidad visual intervendría módulos donde no se ha identificado esa necesidad, con más esfuerzo de adaptación y riesgo de regresiones. Es una optimización contextual de alcance controlado, no un rediseño global."], "principles": [["Diseño centrado en la tarea", "la interfaz se adapta a la actividad principal de cada contexto."], ["Heurística 3, control y libertad", "se puede activar, desactivar y revertir cuando se quiera."], ["Heurística 4, consistencia y estándares", "se mantienen accesos, significados y funciones; cambia su distribución según el contexto."], ["Heurística 7, flexibilidad y eficiencia", "hay alternativas según las preferencias y necesidades de cada persona."]], "conclusion": "Una experiencia opcional, contextual y reversible. El usuario decide, no la plataforma.", "disclaimer": "Es nuestra aplicación de estos principios a KRNL: no son citas textuales ni resultados de pruebas con usuarios.", "sources": [["10 heurísticas de usabilidad", "https://www.nngroup.com/articles/ten-usability-heuristics/"]]};
 EXPLAIN.apariencia.insight = {"text": "Ver el resultado antes de guardar permite elegir sin miedo a dejar la interfaz peor que antes.", "heuristics": [["1", "Visibilidad del estado del sistema", "La vista previa muestra cada cambio al momento, antes de guardarlo."], ["3", "Control y libertad del usuario", "«Cancelar» descarta, «Restablecer» vuelve al color corporativo y nada se aplica sin guardar."], ["7", "Flexibilidad y eficiencia de uso", "Cada persona ajusta tema, colores y navegación a su forma de trabajar."], ["8", "Diseño estético y minimalista", "Los colores se reúnen en una sola tarjeta y se retiran opciones redundantes."]], "pending": "Que las personas encuentren antes lo que buscan, elijan con menos intentos y lean cómodas con su paleta.", "sources": [["Las 10 heurísticas", "https://www.nngroup.com/articles/ten-usability-heuristics/"]]};
-const PRS = { chat: [813], composer: [815], inicio: [817], apariencia: [839], burbujas: [839] };
+const PRS = { chat: [813], composer: [815], inicio: [817], apariencia: [839], burbujas: [839], navegacion: [845] };
 window.SHOWCASE_CONTENT.forEach((item) => (item.prs = PRS[item.id] || []));
 
 /* Nombre de cada PR, sin el prefijo de GitHub (feat(ux), fix(ux)). */
@@ -107,13 +107,13 @@ window.SHOWCASE_TITLES = {
   832: 'Corrección del rebote vertical',
   839: 'Apariencia y personalización de colores',
   843: 'Mejoras en la tematización de marca',
+  845: 'Navegación integrada opcional en conversaciones',
 };
 
 /* Clasificación de cada PR. Todos siguen en borrador. */
 window.SHOWCASE_STATUS = [
   { id: 'revision', label: 'Candidato a revisión técnica', detail: 'después de sus validaciones', prs: [813, 815, 817, 832] },
-  { id: 'evolucion', label: 'En borrador', detail: 'se continúa trabajando', prs: [839, 843] },
-  { id: 'sin-pr', label: 'Sin PR', detail: 'pendiente de evolución', prs: [], items: ['Navegación del chat'] },
+  { id: 'evolucion', label: 'En borrador', detail: 'se continúa trabajando', prs: [839, 843, 845] },
 ];
 window.SHOWCASE_CONTENT.forEach((item) => Object.assign(item, EXPLAIN[item.id]));
 
@@ -153,5 +153,43 @@ Object.assign(window.SHOWCASE_CONTENT.find((d) => d.id === 'apariencia'), {
     ['2.1.1 Teclado y 2.4.3 Orden del foco (A)', 'comprobados en pruebas simuladas.'],
     ['1.4.11 Contraste no textual (AA)', 'pendiente de evaluar.'],
     ['Por validar', 'lector de pantalla, dispositivos reales y pruebas con usuarios. No es una certificación de accesibilidad.'],
+  ],
+});
+
+/* Navegación del chat: texto aprobado, con la misma presentación que Apariencia. */
+Object.assign(window.SHOWCASE_CONTENT.find((d) => d.id === 'navegacion'), {
+  story: {
+    title: 'Más espacio para lo que realmente importa.',
+    lead: 'Cuando conversamos con KRNL, nuestro foco está en las respuestas, el análisis de información y la creación de contenido. La interfaz debe acompañar esa experiencia, sin competir por nuestra atención.',
+    problem: 'Durante una conversación, la navegación ocupa espacio que podría destinarse a la lectura y al trabajo con las respuestas de la IA.',
+    solution: 'Incorporar una navegación integrada y opcional, exclusivamente dentro de las conversaciones, que permita aprovechar mejor el espacio sin perder el acceso a las funcionalidades existentes.',
+    benefits: ['Mayor espacio para las respuestas.', 'Menos distracciones y mayor foco.', 'Una experiencia de lectura más cómoda.', 'Libertad para elegir cómo navegar.'],
+    closing: 'La navegación debe estar disponible cuando la necesitamos, no ocupar el espacio de lo que estamos haciendo.',
+  },
+  insight: {
+    title: '¿Por qué solamente en las conversaciones?',
+    paragraphs: ['Ahí la tarea es leer y trabajar con la IA; en el resto de KRNL es explorar y gestionar. Así interpretamos las heurísticas de Nielsen:'],
+    principles: [
+      ['Control y libertad (Nielsen 3)', 'se activa y se desactiva cuando se quiera.'],
+      ['Consistencia y estándares (Nielsen 4)', 'mismos accesos y funciones, con otra distribución.'],
+      ['Flexibilidad y eficiencia (Nielsen 7)', 'cada persona elige cómo navegar.'],
+    ],
+    disclaimer: 'Es nuestra aplicación a KRNL, no una cita textual ni un resultado de pruebas con usuarios.',
+    sources: [['Las 10 heurísticas (Nielsen Norman Group)', 'https://www.nngroup.com/articles/ten-usability-heuristics/']],
+    sourcesLabel: 'Fuente original, en inglés:',
+  },
+  evidence: [
+    ['Pruebas automatizadas', '16.776 pasan; 1 falla de forma intermitente en el visor de PDF, que esta propuesta no toca.'],
+    ['Carga inicial', '659,9 KB comprimidos.'],
+    ['Revisión visual local', 'escritorio, tableta simulada, móvil y modo oscuro.'],
+    ['Por validar', 'dispositivo táctil real, contraste y pruebas con usuarios.'],
+  ],
+  scopeTitle: 'Orientación y alcance',
+  scope: [
+    'Posible costo de orientación: al pasar de una conversación a otro módulo cambia la distribución del menú.',
+    'La navegación clásica es la predeterminada. La integrada se activa y se desactiva desde Apariencia.',
+    'Con la integrada, el menú se abre con su ícono; abrirlo al pasar el cursor es opcional. En pantallas táctiles se usa el ícono.',
+    'El inicio del Chat y los demás módulos no cambian. Solo en pantallas grandes; la elección se guarda en este navegador.',
+    'El PR #845 está en borrador y se apoya en el de Apariencia (#839).',
   ],
 });

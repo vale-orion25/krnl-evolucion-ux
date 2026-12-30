@@ -236,11 +236,11 @@
       el('details', { class: 'scope' },
         el('summary', {}, 'Evidencias técnicas'),
         el('ul', {}, item.evidence.map(([name, text]) => el('li', {}, el('b', {}, `${name}:`), ` ${text}`))),
-        el('p', {}, 'Alcance'),
-        el('ul', {},
+        el('p', {}, item.scopeTitle || 'Alcance'),
+        el('ul', {}, item.scope ? item.scope.map((t) => el('li', {}, t)) : [
           el('li', {}, 'La navegación del chat (Clásica o Integrada) que aparece en la pantalla es una iniciativa aparte (#844), todavía sin PR.'),
           el('li', {}, 'La paleta y el color de burbuja se guardan solo en este navegador. El PR #839 está en borrador.'),
-          item.extras.map(([name, text, pr]) => el('li', {}, el('b', {}, name), `: ${text} `, pr && prLink(pr))))));
+          item.extras.map(([name, text, pr]) => el('li', {}, el('b', {}, name), `: ${text} `, pr && prLink(pr)))])));
   };
 
   const panel = (item) =>
