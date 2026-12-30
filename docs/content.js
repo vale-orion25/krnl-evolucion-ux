@@ -18,13 +18,17 @@ window.SHOWCASE_CONTENT = [
   {
     id: 'navegacion',
     tab: 'Navegación del chat',
-    title: 'Navegación en conversaciones',
+    title: 'Navegación en el Chat',
     problem: 'Al conversar había dos menús a la vez y la barra superior ocupaba alto de lectura. El cambio es exclusivo del Chat, en pantallas grandes.',
     blocks: [
       live('nav-antes-conversacion', 'Menú superior y menú lateral', {
-        initial: { nav: 'integrated', opening: 'hover', atEnd: true },
-        controls: [pick('Navegación', 'nav', [['integrated', 'Integrada'], ['classic', 'Clásica']])],
-        hint: 'Con el menú cerrado, pasa el cursor por encima o usa su botón para abrirlo.',
+        initial: { nav: 'integrated', atEnd: true },
+        controls: [
+          pick('Pantalla', 'view', [['home', 'Inicio'], ['conversation', 'Conversación']]),
+          pick('Navegación', 'nav', [['integrated', 'Integrada'], ['classic', 'Clásica']]),
+          { ...pick('Apertura del menú', 'opening', [['manual', 'Manual'], ['hover', 'Al pasar el cursor']]), when: { nav: 'integrated' } },
+        ],
+        hint: 'Abre y cierra el menú con su ícono. Si eliges «Al pasar el cursor», también se despliega al acercarte.',
       }),
     ],
     changes: ['Solo en el Chat, los accesos superiores pasan al menú lateral', 'Dashboard, Workspace, Administración, Mi cuenta, Buscar, Kerns, Canvas, Tareas y flujos se navegan como siempre', 'Quien prefiera la navegación clásica la conserva también en el Chat'],
@@ -85,9 +89,29 @@ const EXPLAIN = {
   chat: {"problem": "Las respuestas largas cuestan de leer: títulos desproporcionados, listas sin viñetas y acciones que compiten con el texto.", "changes": ["Jerarquía clara en títulos, listas y tablas", "Cabecera, respuesta y caja de escritura alineadas", "Acciones fuera de la respuesta"], "gain": "Encuentra lo importante más rápido.", "note": null},
   composer: {"problem": "La caja de escritura muestra muchos controles a la vez, que compiten con el mensaje.", "changes": ["Un botón «+» con adjuntos y Drive a la vista, y Herramientas y Conexiones en secciones plegables que dicen cuántas están activas", "Agente o modelo en una sola línea", "Agentes, modelos y workflows con el mismo diseño, en una ventana de tamaño fijo", "La caja crece mientras se escribe"], "gain": "Escribe con menos distracciones, sin perder opciones.", "note": null},
   inicio: {"problem": "Las sugerencias bajo la caja distraen de lo principal: hacer la propia pregunta.", "changes": ["Sin sugerencias bajo la caja", "Caja de escritura y menú lateral como hoy"], "gain": "Sabe de inmediato qué hacer.", "note": "Propuesta futura de navegación, fuera del PR #817: abrir y cerrar el menú lateral automáticamente, como preferencia opcional y desactivada por defecto."},
-  navegacion: {"problem": "Los elementos de navegación reducen el espacio disponible para leer las conversaciones.", "solution": "Ofrecer dos estilos de navegación, según la preferencia de cada usuario: clásica e integrada.", "gain": "Cada persona puede elegir cómo navegar y aprovechar mejor el espacio de lectura.", "note": "La navegación integrada es opcional y aplica exclusivamente a conversaciones activas. No afecta al inicio ni al resto de KRNL. La elección se guarda en este navegador. Solo en computador."},
+  navegacion: {"problem": "Los elementos de navegación reducen el espacio disponible para leer las conversaciones.", "solution": "Mantener la navegación clásica como predeterminada y ofrecer en el Chat una navegación integrada opcional, con apertura manual o, si la persona lo elige, automática.", "gain": "Cada persona puede elegir cómo navegar y aprovechar mejor el espacio de lectura.", "note": "La navegación integrada aplica a todo el Chat, incluido su inicio. Los demás módulos conservan su navegación actual. La elección se guarda en este navegador. Solo en computador."},
   apariencia: {"problem": "Las opciones visuales no muestran su efecto antes de aplicarlas, y las paletas genéricas no respetan la identidad de cada empresa.", "improvements": [["Identidad corporativa", "Logo y colores de la organización, solo en lectura, y tres paletas derivadas de ellos: Predeterminada, Suave y Pastel."], ["Una sola tarjeta", "«Personalización de colores» reúne la paleta de la interfaz y el color de las burbujas, que se eligen por separado."], ["Opciones conocidas", "Tema (Claro, Oscuro y Sistema), Estilo del menú (Integrado y Contrastado) y Contraste (Normal y Alto, en tema claro) se conservan."], ["Tras el feedback del equipo", "Se retiran las paletas genéricas y las opciones «Diferenciado» y «Reforzado»."], ["Navegación del chat", "Clásica (predeterminada) o Integrada, en el Chat. Con Integrada se elige cómo abrir el menú: Manual o Automático. Es un alcance aparte (#844) y todavía no tiene PR."], ["Vista previa ampliada", "«Ampliar» abre un modal. En tableta y móvil usa el tamaño de la pantalla."]], "gain": "Personaliza KRNL sin perder la identidad de su empresa y ve el resultado antes de decidir.", "note": "La paleta y el color de burbuja se guardan solo en este navegador. El PR enlazado está en borrador y corresponde a Apariencia (#838); no incluye la navegación del chat (#844).", "extras": [["Carga sin destello", "El tema elegido se aplica desde el primer instante."], ["Página sin rebote", "Con ratón o trackpad se detiene al llegar al final. En el teléfono no cambia. Candidato a revisión técnica.", 832], ["Tematización de marca", "En Administración: Cancelar, aviso de cambios sin guardar y explicación sobre logos y favicon. Sin demostración aquí; en borrador.", 843]]},
   burbujas: {"problem": "El color de los mensajes propios es fijo e intenso y no sigue la identidad de cada empresa.", "changes": ["Cinco tonos derivados del color corporativo y un gris neutro", "«Corporativo» de inicio y «Restablecer»", "El texto se mantiene legible y se refuerza con «Alto»"], "gain": "Distingue sus mensajes con un color propio de su empresa.", "note": "El color se guarda solo en el navegador. Las seis opciones reemplazan al selector libre de colores."},
+};
+/* Fundamento de la decisión de alcance (issue #844). */
+EXPLAIN.navegacion.rationale = {
+  title: 'Consistencia no significa uniformidad absoluta',
+  text: [
+    'La navegación integrada se propone solo para el Chat. Allí la tarea es leer y conversar, y sin la barra superior queda más alto para hacerlo. Dashboard, Workspace, Agentes, Kerns, Administración y Mi cuenta conservan su estructura habitual.',
+    'Ser consistente es que las mismas palabras y acciones signifiquen lo mismo en todo KRNL. No obliga a que todas las pantallas se compongan igual.',
+  ],
+  lead: 'Así aplicamos a KRNL tres heurísticas de Nielsen. Es nuestra interpretación, no una cita textual.',
+  heuristics: [
+    ['3. Control y libertad del usuario', 'La navegación clásica viene por defecto. La integrada se elige en Apariencia, se puede revertir cuando se quiera y deja decidir cómo abrir el menú.'],
+    ['4. Consistencia y estándares', 'Los accesos conservan sus nombres, destinos y permisos. Fuera del Chat, nada cambia de lugar.'],
+    ['7. Flexibilidad y eficiencia de uso', 'Quien pasa tiempo conversando puede ganar espacio. La apertura automática al pasar el cursor es un atajo opcional; en pantallas táctiles se usa el ícono.'],
+  ],
+  cost: ['El costo que reconocemos', 'Con la navegación integrada, el menú está al costado en el Chat y arriba en los demás módulos. Al cambiar de módulo, una persona puede necesitar un momento para ubicarse. Queremos comprobarlo con usuarios.'],
+  sources: [
+    ['10 heurísticas de usabilidad', 'https://www.nngroup.com/articles/ten-usability-heuristics/'],
+    ['Consistencia y estándares', 'https://www.nngroup.com/articles/consistency-and-standards/'],
+    ['Flexibilidad y eficiencia de uso', 'https://www.nngroup.com/articles/flexibility-efficiency-heuristic/'],
+  ],
 };
 const PRS = { chat: [813], composer: [815], inicio: [817], apariencia: [839], burbujas: [839] };
 window.SHOWCASE_CONTENT.forEach((item) => (item.prs = PRS[item.id] || []));

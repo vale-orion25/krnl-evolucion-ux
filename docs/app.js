@@ -109,7 +109,13 @@
       onSave: (next) => Object.entries(next).forEach(([k, v]) => sync(k, v)),
     });
     const syncers = new Map();
-    const sync = (key, value) => syncers.get(key)?.(String(value));
+    const conditional = [];
+    /* Algunos controles solo tienen sentido con cierta opción elegida. */
+    const reveal = () => conditional.forEach(([when, node]) => (node.hidden = !Object.entries(when).every(([k, v]) => proto.state[k] === v)));
+    const sync = (key, value) => {
+      syncers.get(key)?.(String(value));
+      reveal();
+    };
     const controls = (block.controls || []).map((control) => {
       const buttons = control.options.map((option) =>
         el('button', { type: 'button', value: option.value, 'aria-pressed': String(proto.state[control.key] === option.value), onclick: () => {
@@ -118,8 +124,11 @@
         } }, option.label));
       const field = el('div', { class: 'segmented chips' }, buttons);
       syncers.set(control.key, (value) => buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.value === value))));
-      return el('div', { class: 'control' }, el('span', {}, control.label), field);
+      const node = el('div', { class: 'control' }, el('span', {}, control.label), field);
+      if (control.when) conditional.push([control.when, node]);
+      return node;
     });
+    reveal();
 
     const stage = el('div', { class: 'stage' }, proto.node);
     // Sin referencia de la versión actual no hay comparación: se muestra solo la propuesta.
@@ -172,6 +181,20 @@
     return el('p', { class: `status ${group.id}` }, el('b', {}, group.label), ` · ${group.detail} `, item.prs.map(prLink));
   };
 
+  /* Fundamento de una decisión, a todo el ancho bajo la propuesta. */
+  const rationale = (why, id) =>
+    el('section', { class: 'why', 'aria-labelledby': `why-${id}` },
+      el('h2', { id: `why-${id}` }, why.title),
+      why.text.map((t) => el('p', {}, t)),
+      el('p', {}, why.lead),
+      el('dl', {}, why.heuristics.map(([name, text]) => el('div', {}, el('dt', {}, name), el('dd', {}, text)))),
+      el('h3', {}, why.cost[0]),
+      el('p', {}, why.cost[1]),
+      el('p', { class: 'sources' }, 'Fuentes en inglés, Nielsen Norman Group: ', why.sources.map(([name, href], i) => [
+        i > 0 && ', ',
+        el('a', { href, target: '_blank', rel: 'noopener noreferrer' }, name),
+      ])));
+
   const panel = (item) =>
     el('section', { class: 'panel', id: `panel-${item.id}`, 'aria-labelledby': `tab-${item.id}` },
       el('div', { class: 'explain' },
@@ -189,7 +212,8 @@
           el('div', { class: 'block' },
             block.heading && el('h3', {}, block.heading),
             block.text && el('p', { class: 'intro' }, block.text),
-            renderers[block.type](block)))));
+            renderers[block.type](block)))),
+      item.rationale && rationale(item.rationale, item.id));
 
   const tablist = document.getElementById('tabs');
   const host = document.getElementById('panels');
