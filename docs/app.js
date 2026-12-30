@@ -190,10 +190,9 @@
       el('dl', {}, why.heuristics.map(([name, text]) => el('div', {}, el('dt', {}, name), el('dd', {}, text)))),
       el('h3', {}, why.cost[0]),
       el('p', {}, why.cost[1]),
-      el('p', { class: 'sources' }, 'Fuentes en inglés, Nielsen Norman Group: ', why.sources.map(([name, href], i) => [
-        i > 0 && ', ',
-        el('a', { href, target: '_blank', rel: 'noopener noreferrer' }, name),
-      ])));
+      el('h3', {}, 'Fuentes'),
+      el('ul', { class: 'sources' }, why.sources.map(([name, href]) =>
+        el('li', {}, el('a', { href, target: '_blank', rel: 'noopener noreferrer' }, name), ' (Nielsen Norman Group, en inglés)'))));
 
   const panel = (item) =>
     el('section', { class: 'panel', id: `panel-${item.id}`, 'aria-labelledby': `tab-${item.id}` },
@@ -212,8 +211,8 @@
           el('div', { class: 'block' },
             block.heading && el('h3', {}, block.heading),
             block.text && el('p', { class: 'intro' }, block.text),
-            renderers[block.type](block)))),
-      item.rationale && rationale(item.rationale, item.id));
+            renderers[block.type](block))),
+        item.rationale && rationale(item.rationale, item.id)));
 
   const tablist = document.getElementById('tabs');
   const host = document.getElementById('panels');

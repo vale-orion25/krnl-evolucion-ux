@@ -43,15 +43,16 @@ body.has-max { overflow: hidden; }
 .ap-options.pal .check { position: absolute; top: 4px; right: 4px; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--sel, #d4009a); color: var(--on-brand, #fff); font-size: 11px; font-style: normal; }
 .ap-options.pal > button.on .name { font-weight: 600; }
 .ap .ap-card > p.ap-effect { margin: 12px 0 0; min-height: 19px; }
-.why { grid-column: 1 / -1; max-width: 72ch; margin-top: 20px; padding-top: 32px; border-top: 1px solid var(--line); }
-.why h2 { margin: 0 0 16px; font-size: 22px; font-weight: 600; line-height: 1.3; color: var(--navy); }
-.why h3, .why dt { font-size: 14px; font-weight: 600; color: var(--navy); }
+.why { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.6; overflow-wrap: break-word; }
+.why h2 { margin: 0 0 14px; font-size: 18px; font-weight: 500; line-height: 1.35; color: #023660; }
+.why h3, .why dt { font-size: 14px; font-weight: 600; line-height: 1.6; color: var(--navy); }
 .why h3 { margin: 24px 0 4px; }
-.why p { margin: 0 0 12px; }
+.why p { margin: 0 0 12px; max-width: 72ch; }
 .why dl { margin: 0; }
 .why dl > div { padding: 12px 0; border-top: 1px solid var(--line); }
-.why dd { margin: 2px 0 0; }
-.why .sources { margin-top: 20px; font-size: 13px; color: var(--muted); }
+.why dd { margin: 2px 0 0; max-width: 72ch; }
+.why .sources { margin: 0; padding-left: 18px; }
+.why .sources li + li { margin-top: 4px; }
 .why a { color: var(--magenta-ink); }
 .block > h3 { font-size: 1.1rem; color: var(--navy); margin: 0 0 4px; }
 .intro { margin: 0 0 14px; font-size: 0.88rem; color: var(--muted); }
