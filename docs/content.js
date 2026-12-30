@@ -166,16 +166,14 @@ Object.assign(window.SHOWCASE_CONTENT.find((d) => d.id === 'navegacion'), {
     closing: 'La navegación debe estar disponible cuando la necesitamos, no ocupar el espacio de lo que estamos haciendo.',
   },
   insight: {
-    title: '¿Por qué solamente en las conversaciones?',
-    paragraphs: ['Ahí la tarea es leer y trabajar con la IA; en el resto de KRNL es explorar y gestionar. Así interpretamos las heurísticas de Nielsen:'],
+    paragraphs: ['Solo en conversaciones, porque ahí se lee y trabaja con la IA. Nuestra lectura de Nielsen:'],
     principles: [
       ['Control y libertad (Nielsen 3)', 'se activa y se desactiva cuando se quiera.'],
       ['Consistencia y estándares (Nielsen 4)', 'mismos accesos y funciones, con otra distribución.'],
       ['Flexibilidad y eficiencia (Nielsen 7)', 'cada persona elige cómo navegar.'],
     ],
-    disclaimer: 'Es nuestra aplicación a KRNL, no una cita textual ni un resultado de pruebas con usuarios.',
     sources: [['Las 10 heurísticas (Nielsen Norman Group)', 'https://www.nngroup.com/articles/ten-usability-heuristics/']],
-    sourcesLabel: 'Fuente original, en inglés:',
+    sourcesLabel: 'Fuente original en inglés:',
   },
   evidence: [
     ['Pruebas automatizadas', '16.776 pasan; 1 falla de forma intermitente en el visor de PDF, que esta propuesta no toca.'],
@@ -185,6 +183,7 @@ Object.assign(window.SHOWCASE_CONTENT.find((d) => d.id === 'navegacion'), {
   ],
   scopeTitle: 'Orientación y alcance',
   scope: [
+    'Las heurísticas de la nota son nuestra aplicación a KRNL: no son citas textuales ni resultados de pruebas con usuarios.',
     'Posible costo de orientación: al pasar de una conversación a otro módulo cambia la distribución del menú.',
     'La navegación clásica es la predeterminada. La integrada se activa y se desactiva desde Apariencia.',
     'Con la integrada, el menú se abre con su ícono; abrirlo al pasar el cursor es opcional. En pantallas táctiles se usa el ícono.',
