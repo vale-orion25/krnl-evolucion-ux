@@ -238,7 +238,7 @@
         el('ul', {}, item.evidence.map(([name, text]) => el('li', {}, el('b', {}, `${name}:`), ` ${text}`))),
         el('p', {}, item.scopeTitle || 'Alcance'),
         el('ul', {}, item.scope ? item.scope.map((t) => el('li', {}, t)) : [
-          el('li', {}, 'La navegación del chat (Clásica o Integrada) que aparece en la pantalla es una iniciativa aparte (#844), todavía sin PR.'),
+          el('li', {}, 'La navegación del chat (Clásica o Integrada) que aparece en la pantalla es una iniciativa aparte (#844): PR ', prLink(845), ' en Draft, que depende del de Apariencia, ', prLink(839), '.'),
           el('li', {}, 'La paleta y el color de burbuja se guardan solo en este navegador. El PR #839 está en borrador.'),
           item.extras.map(([name, text, pr]) => el('li', {}, el('b', {}, name), `: ${text} `, pr && prLink(pr)))])));
   };
