@@ -163,3 +163,30 @@ footer { color: var(--muted); font-size: 0.75rem; text-align: center; padding: 4
 .summary b { color: var(--ink); font-weight: 600; }
 .summary p > span { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
 .summary .pr { font-size: 12px; }
+
+/* Apariencia: presentación minimalista con el texto aprobado. */
+.story .eyebrow { margin: 0 0 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.06em; text-transform: uppercase; color: var(--magenta-ink); }
+.explain.story h1 { margin: 0 0 18px; font: 600 36px/1.15 Inter, system-ui, sans-serif; letter-spacing: -0.025em; color: var(--navy); text-wrap: balance; }
+.explain.story .lead { margin: 0 0 18px; font-size: 17px; line-height: 1.6; color: var(--muted); }
+.explain.story .status { margin: 0; }
+.story > p { margin: 0; }
+.story .story-label { margin: 34px 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--magenta-ink); }
+.explain.story .say { font-size: 18px; line-height: 1.55; color: var(--ink); }
+.story .benefits { margin: 0; padding: 0; list-style: none; }
+.explain.story .benefits li { display: flex; align-items: baseline; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.45; color: var(--ink); }
+.story .benefits li::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--magenta); }
+.explain.story .closing { margin: 36px 0 8px; padding-left: 18px; border-left: 4px solid var(--magenta); font-size: 23px; line-height: 1.4; letter-spacing: -0.01em; color: var(--navy); }
+.story .closing strong { font-weight: 600; }
+.story .scope { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); }
+.story .scope summary { cursor: pointer; font-size: 13px; font-weight: 500; color: var(--ink); }
+.story .scope ul { margin: 10px 0 0; padding-left: 18px; }
+.explain.story .scope li, .explain.story .scope p { font-size: 13px; line-height: 1.5; }
+.explain.story .scope p { margin: 12px 0 0; font-weight: 600; color: var(--ink); }
+/* La pantalla acompaña la lectura; al ampliarla vuelve al flujo normal. */
+@media (min-width: 1101px) {
+  .has-story .demo { position: sticky; top: 36px; }
+  .has-story .demo:has(.frame.max) { position: static; }
+}
+@media (max-width: 520px) {
+  .explain.story h1 { font-size: 30px; }
+}

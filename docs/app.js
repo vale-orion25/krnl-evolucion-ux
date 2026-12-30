@@ -202,8 +202,8 @@
         ? [
           note.paragraphs.map((t) => el('p', {}, t)),
           el('ul', {}, note.principles.map(([name, apply]) => el('li', {}, el('b', {}, `${name}:`), ` ${apply}`))),
-          el('p', { class: 'insight-conclusion' }, note.conclusion),
-          el('p', {}, note.disclaimer),
+          note.conclusion && el('p', { class: 'insight-conclusion' }, note.conclusion),
+          note.disclaimer && el('p', {}, note.disclaimer),
         ]
         : [
           el('p', {}, note.text),
@@ -212,14 +212,40 @@
           el('p', { class: 'insight-label' }, 'Por validar con usuarios'),
           el('p', {}, note.pending),
         ],
-      el('p', { class: 'insight-sources' }, 'Nielsen Norman Group, en inglés:', note.sources.map(([name, href]) =>
+      el('p', { class: 'insight-sources' }, note.sourcesLabel || 'Nielsen Norman Group, en inglés:', note.sources.map(([name, href]) =>
         el('a', { href, target: '_blank', rel: 'noopener noreferrer' }, name))));
     return el('div', { class: 'insight-slot' }, card, reopen);
   };
 
+  const story = (item) => {
+    const s = item.story;
+    const label = (text) => el('h2', { class: 'story-label' }, text);
+    return el('div', { class: 'explain story' },
+      el('p', { class: 'eyebrow' }, item.title),
+      el('h1', {}, s.title),
+      el('p', { class: 'lead' }, s.lead),
+      status(item),
+      label('Problema'),
+      el('p', { class: 'say' }, s.problem),
+      label('Solución'),
+      el('p', { class: 'say' }, s.solution),
+      label('Beneficios'),
+      el('ul', { class: 'benefits' }, s.benefits.map((t) => el('li', {}, t))),
+      el('p', { class: 'closing' }, el('strong', {}, s.closing)),
+      insight(item.insight, item.id),
+      el('details', { class: 'scope' },
+        el('summary', {}, 'Evidencias técnicas'),
+        el('ul', {}, item.evidence.map(([name, text]) => el('li', {}, el('b', {}, `${name}:`), ` ${text}`))),
+        el('p', {}, 'Alcance'),
+        el('ul', {},
+          el('li', {}, 'La navegación del chat (Clásica o Integrada) que aparece en la pantalla es una iniciativa aparte (#844), todavía sin PR.'),
+          el('li', {}, 'La paleta y el color de burbuja se guardan solo en este navegador. El PR #839 está en borrador.'),
+          item.extras.map(([name, text, pr]) => el('li', {}, el('b', {}, name), `: ${text} `, pr && prLink(pr))))));
+  };
+
   const panel = (item) =>
-    el('section', { class: item.insight ? 'panel has-insight' : 'panel', id: `panel-${item.id}`, 'aria-labelledby': `tab-${item.id}` },
-      el('div', { class: 'explain' },
+    el('section', { class: `panel${item.insight ? ' has-insight' : ''}${item.story ? ' has-story' : ''}`, id: `panel-${item.id}`, 'aria-labelledby': `tab-${item.id}` },
+      item.story ? story(item) : el('div', { class: 'explain' },
         el('h1', {}, item.title),
         status(item),
         part('Problema', el('p', {}, item.problem)),

@@ -116,3 +116,42 @@ window.SHOWCASE_STATUS = [
   { id: 'sin-pr', label: 'Sin PR', detail: 'pendiente de evolución', prs: [], items: ['Navegación del chat'] },
 ];
 window.SHOWCASE_CONTENT.forEach((item) => Object.assign(item, EXPLAIN[item.id]));
+
+/* Orden del menú de la presentación (no cambia el orden de integración de los PR). */
+window.SHOWCASE_CONTENT.sort((a, b) => {
+  const order = ['navegacion', 'apariencia', 'burbujas', 'chat', 'composer', 'inicio'];
+  return order.indexOf(a.id) - order.indexOf(b.id);
+});
+
+/* Apariencia: texto aprobado. */
+Object.assign(window.SHOWCASE_CONTENT.find((d) => d.id === 'apariencia'), {
+  story: {
+    title: 'Un espacio de trabajo que se adapta a ti.',
+    lead: 'KRNL nos acompaña durante la jornada laboral. Queremos que las personas no solo puedan trabajar en él, sino que también se sientan cómodas haciéndolo.',
+    problem: 'Cada persona tiene distintas preferencias visuales, necesidades y formas de trabajar.',
+    solution: 'Evolucionar la experiencia de Apariencia, entregando mayor libertad de personalización sin perder la identidad corporativa.',
+    benefits: ['Mayor comodidad visual.', 'Sentido de pertenencia.', 'Una experiencia más inclusiva.', 'Personalización sin perder identidad.'],
+    closing: 'No queremos que las personas se adapten a KRNL. Queremos que KRNL también se adapte a ellas.',
+  },
+  insight: {
+    paragraphs: ['Personalizar da confianza cuando se ve antes y se puede deshacer.'],
+    principles: [
+      ['Visibilidad del estado (Nielsen 1)', 'la vista previa muestra el cambio antes de guardar.'],
+      ['Control y libertad (Nielsen 3)', '«Cancelar» y «Restablecer» permiten volver atrás.'],
+      ['Flexibilidad de uso (Nielsen 7)', 'cada persona ajusta KRNL a su forma de trabajar.'],
+      ['Contraste del texto (WCAG 2.2, 1.4.3)', 'guía el diseño de los colores.'],
+    ],
+    sources: [
+      ['Las 10 heurísticas (Nielsen Norman Group)', 'https://www.nngroup.com/articles/ten-usability-heuristics/'],
+      ['WCAG 2.2 (W3C)', 'https://www.w3.org/TR/WCAG22/'],
+    ],
+    sourcesLabel: 'Fuentes en inglés:',
+  },
+  evidence: [
+    ['1.4.3 Contraste mínimo (AA)', 'texto calculado en 960 combinaciones; el caso más justo, 4,61:1.'],
+    ['1.4.1 Uso del color (A)', 'la opción elegida lleva marca, no solo color.'],
+    ['2.1.1 Teclado y 2.4.3 Orden del foco (A)', 'comprobados en pruebas simuladas.'],
+    ['1.4.11 Contraste no textual (AA)', 'pendiente de evaluar.'],
+    ['Por validar', 'lector de pantalla, dispositivos reales y pruebas con usuarios. No es una certificación de accesibilidad.'],
+  ],
+});
