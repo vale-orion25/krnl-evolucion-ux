@@ -190,3 +190,4 @@ footer { color: var(--muted); font-size: 0.75rem; text-align: center; padding: 4
 @media (max-width: 520px) {
   .explain.story h1 { font-size: 30px; }
 }
+.explain.story .say + .say { margin-top: 12px; }
