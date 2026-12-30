@@ -147,7 +147,7 @@
     el('div', { class: `row ${on ? 'on' : ''} ${cls}`, tabindex: 0, title: label }, icon(name), el('span', {}, label), tail);
 
   const fullSidebar = (state, ctx) => {
-    const integrated = state.nav === 'integrated' && ['home', 'conversation'].includes(state.view);
+    const integrated = state.nav === 'integrated' && state.view === 'conversation';
     const list = ctx.preview ? PREVIEW_RECENTS : recents;
     const current = ctx.preview ? 0 : 1;
     return el('div', { class: 'side-full' },
@@ -164,7 +164,7 @@
   };
 
   const rail = (state, ctx) => {
-    const integrated = state.nav === 'integrated' && ['home', 'conversation'].includes(state.view);
+    const integrated = state.nav === 'integrated' && state.view === 'conversation';
     const item = (name, label, extra = {}) =>
       btn(label, `ib ${extra.cls || ''}`, [icon(name), extra.badge], extra.onclick);
     return el('div', { class: 'side-rail' },
@@ -340,8 +340,8 @@
 
     let aside;
     let body;
-    // La navegación integrada rige en todo el Chat: inicio y conversaciones.
-    const integrated = () => state.nav === 'integrated' && ['home', 'conversation'].includes(state.view);
+    // La navegación integrada rige solo con una conversación abierta; el inicio es siempre clásico.
+    const integrated = () => state.nav === 'integrated' && state.view === 'conversation';
     const canPeek = () => integrated() && state.opening === 'hover' && !ctx.open;
     const setPeek = (value) => {
       if (value === ctx.peek || (value && !canPeek())) return;

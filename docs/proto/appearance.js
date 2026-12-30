@@ -155,7 +155,7 @@
         el('small', { class: 'ap-caption ap-bubble-name' }, BUBBLES[chosen]),
         el('small', { class: 'ap-caption ap-hint' }, 'Ambas se guardan solo en este navegador.')));
 
-      const nav = card('Navegación del chat', 'Solo en pantallas grandes. Se guarda en este navegador.',
+      const nav = card('Navegación del chat', 'Solo en conversaciones abiertas, en pantallas grandes. El inicio del Chat no cambia. Se guarda en este navegador.',
         choices('nav', 'Navegación del chat', [['classic', 'Clásica', 'Con barra superior'], ['integrated', 'Integrada', 'Sin barra superior']], (v) => navThumb(v === 'integrated'), 2),
         ctx.draft.nav === 'integrated' && el('hr'),
         ctx.draft.nav === 'integrated' && el('h3', {}, 'Cómo se abre el menú'),

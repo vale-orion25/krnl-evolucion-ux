@@ -186,16 +186,38 @@
     el('section', { class: 'why', 'aria-labelledby': `why-${id}` },
       el('h2', { id: `why-${id}` }, why.title),
       why.text.map((t) => el('p', {}, t)),
-      el('p', {}, why.lead),
-      el('dl', {}, why.heuristics.map(([name, text]) => el('div', {}, el('dt', {}, name), el('dd', {}, text)))),
       el('h3', {}, why.cost[0]),
-      el('p', {}, why.cost[1]),
-      el('h3', {}, 'Fuentes'),
-      el('ul', { class: 'sources' }, why.sources.map(([name, href]) =>
-        el('li', {}, el('a', { href, target: '_blank', rel: 'noopener noreferrer' }, name), ' (Nielsen Norman Group, en inglés)'))));
+      el('p', {}, why.cost[1]));
+
+  /* Nota de usabilidad: se puede cerrar y volver a mostrar. */
+  const insight = (note, id) => {
+    const bodyId = `insight-${id}`;
+    const toggle = (open, focus) => {
+      card.hidden = !open;
+      reopen.hidden = open;
+      if (focus) (open ? close : reopen).focus();
+    };
+    const close = el('button', { type: 'button', class: 'insight-close', 'aria-label': 'Cerrar la nota Fundamento de usabilidad', title: 'Cerrar', onclick: () => toggle(false, true) }, '×');
+    const reopen = el('button', { type: 'button', class: 'insight-open', 'aria-controls': bodyId, hidden: true, onclick: () => toggle(true, true) }, 'Ver fundamento de usabilidad');
+    const card = el('aside', { class: 'insight', id: bodyId, 'aria-labelledby': `${bodyId}-title`, onkeydown: (e) => {
+      if (e.key !== 'Escape') return;
+      e.preventDefault();
+      toggle(false, true);
+    } },
+      close,
+      el('h3', { id: `${bodyId}-title` }, 'Fundamento de usabilidad'),
+      el('p', {}, note.text),
+      el('p', { class: 'insight-label' }, 'Cómo aplicamos las heurísticas de Nielsen'),
+      el('ul', {}, note.heuristics.map(([n, name, apply]) => el('li', {}, el('b', {}, `${n}. ${name}.`), ` ${apply}`))),
+      el('p', { class: 'insight-label' }, 'Por validar con usuarios'),
+      el('p', {}, note.pending),
+      el('p', { class: 'insight-sources' }, 'Nielsen Norman Group, en inglés:', note.sources.map(([name, href]) =>
+        el('a', { href, target: '_blank', rel: 'noopener noreferrer' }, name))));
+    return el('div', { class: 'insight-slot' }, card, reopen);
+  };
 
   const panel = (item) =>
-    el('section', { class: 'panel', id: `panel-${item.id}`, 'aria-labelledby': `tab-${item.id}` },
+    el('section', { class: item.insight ? 'panel has-insight' : 'panel', id: `panel-${item.id}`, 'aria-labelledby': `tab-${item.id}` },
       el('div', { class: 'explain' },
         el('h1', {}, item.title),
         status(item),
@@ -204,6 +226,7 @@
           ? part('Solución', ...item.improvements.map(([name, text]) => el('p', { class: 'improvement' }, el('b', {}, name), text)))
           : part('Solución', item.solution ? el('p', {}, item.solution) : el('ul', {}, item.changes.map((t) => el('li', {}, t)))),
         part('Beneficio', el('p', { class: 'gain' }, item.gain)),
+        item.insight && insight(item.insight, item.id),
         item.extras && part('Mejoras complementarias', el('ul', {}, item.extras.map(([name, text, pr]) => el('li', {}, el('b', {}, name), `: ${text} `, pr && prLink(pr))))),
         item.note && el('p', { class: 'limit' }, item.note)),
       el('div', { class: 'demo' },
