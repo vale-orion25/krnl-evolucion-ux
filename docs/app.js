@@ -244,8 +244,24 @@
           item.extras.map(([name, text, pr]) => el('li', {}, el('b', {}, name), `: ${text} `, pr && prLink(pr)))])));
   };
 
+  /* Sello metodológico, igual en todas las secciones. */
+  const method = () => {
+    const icon = el('span', { class: 'method-ico', 'aria-hidden': 'true' });
+    icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>';
+    return el('aside', { class: 'method', 'aria-label': 'Metodología UX/UI' },
+      icon,
+      el('div', { class: 'method-body' },
+        el('p', { class: 'method-label' }, 'Metodología UX/UI'),
+        el('p', { class: 'method-title' }, 'Diseño fundamentado en usabilidad'),
+        el('p', {}, 'Nuestras propuestas se sustentan en las 10 heurísticas de usabilidad de Jakob Nielsen, orientando cada decisión hacia experiencias más claras, eficientes y centradas en las personas.')),
+      el('div', { class: 'method-source' },
+        el('p', {}, 'Marco de referencia · Nielsen Norman Group'),
+        el('a', { href: 'https://www.nngroup.com/articles/ten-usability-heuristics/', target: '_blank', rel: 'noopener noreferrer' }, 'Conocer las heurísticas')));
+  };
+
   const panel = (item) =>
     el('section', { class: `panel${item.insight ? ' has-insight' : ''}${item.story ? ' has-story' : ''}`, id: `panel-${item.id}`, 'aria-labelledby': `tab-${item.id}` },
+      method(),
       item.story ? story(item) : el('div', { class: 'explain' },
         el('h1', {}, item.title),
         status(item),

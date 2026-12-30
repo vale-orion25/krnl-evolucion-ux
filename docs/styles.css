@@ -191,3 +191,14 @@ footer { color: var(--muted); font-size: 0.75rem; text-align: center; padding: 4
   .explain.story h1 { font-size: 30px; }
 }
 .explain.story .say + .say { margin-top: 12px; }
+/* Sello metodológico transversal. */
+.method { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: -12px; padding: 14px 20px; background: #fdf0fa; border: 1px solid #f3cfe8; border-left: 4px solid var(--magenta); border-radius: 10px; }
+.method-ico { flex: none; width: 36px; height: 36px; color: var(--magenta-ink); }
+.method-ico svg { width: 100%; height: 100%; }
+.method-body { flex: 1 1 420px; min-width: 0; }
+.method p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.method .method-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--magenta-ink); }
+.method .method-title { font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--navy); }
+.method-source { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.method-source a { font-size: 13px; font-weight: 600; color: var(--magenta-ink); }
+@media (max-width: 600px) { .method { padding: 14px; margin-bottom: 0; } .method-ico { width: 28px; height: 28px; } .method-body { flex-basis: 100%; } }
