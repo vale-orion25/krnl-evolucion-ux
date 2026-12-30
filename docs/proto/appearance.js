@@ -216,9 +216,11 @@
                 el('div', {}, el('b', {}, 'Vista previa en vivo'), el('small', {}, 'Incluye los cambios sin guardar.')),
                 btn('Ampliar vista previa', 'ap-enlarge', [svg(ICONS.Ampliar, 'ap-ic'), 'Ampliar'], enlarge)),
               preview.node)),
+          ),
+        // Acciones y copyright, fijos al pie: solo se desplazan las opciones.
+        el('div', { class: 'ap-dock' },
           el('div', { class: 'ap-foot' }, status, cancel, save),
-          el('span', { class: 'ap-brand-link' }, 'Administrar la marca de la plataforma')),
-        el('div', { class: 'ap-legal' }, '© 2026 Todos los derechos reservados Orión')));
+          el('div', { class: 'ap-legal' }, '© 2026 Todos los derechos reservados Orión'))));
 
     draw();
     status.textContent = dirty() ? 'Tienes cambios sin guardar' : 'Nada cambia en KRNL hasta que pulses Guardar cambios.';
