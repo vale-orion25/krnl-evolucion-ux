@@ -1,0 +1,108 @@
+/* Apariencia: medidas tomadas de la versión aprobada (lienzo de 1440×900). Todo cuelga de `.k .ap`
+   para mandar sobre las reglas antiguas. */
+.k .ap { flex: 1; min-height: 0; display: flex; overflow-y: auto; overscroll-behavior: contain; font-size: 15px; line-height: 22.5px; }
+.k .ap-nav { position: sticky; top: 0; flex: none; width: 280px; height: 819px; display: flex; flex-direction: column; gap: 2px; padding: 20px 12px; background: var(--side-bg); border-right: 1px solid var(--side-line); }
+.k .ap-nav b { padding: 0 12px 2px; font-size: 11.25px; font-weight: 600; line-height: 16px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--text); }
+.k .ap-nav > span { display: flex; align-items: center; gap: 8px; height: 34px; padding: 8px 12px 8px 10px; border-radius: 12px; font-size: 13px; font-weight: 500; line-height: 18px; color: var(--sec); }
+.k .ap-nav > span.on { color: var(--sel); background: color-mix(in srgb, var(--sel) 8%, transparent); }
+.k .ap-ic { display: inline-flex; flex: none; font-size: 16px; }
+.k .ap-ic svg { width: 1em; height: 1em; }
+.k .ap-main { flex: 1; min-width: 0; height: max-content; }
+.k .ap-page { padding: 32px 58px 24px; }
+.k .ap h1 { font-size: 18.75px; font-weight: 600; line-height: 26.25px; }
+.k .ap .ap-lead { margin: 4px 0 24px; font-size: 13px; line-height: 16.25px; color: #676e7a; }
+.k[data-mode='dark'] .ap .ap-lead { color: var(--sec); }
+.k .ap-cols { display: grid; grid-template-columns: 408px minmax(0, 1fr); gap: 24px; align-items: start; }
+.k .ap-cards { display: flex; flex-direction: column; gap: 24px; }
+.k .ap-group { display: flex; flex-direction: column; gap: 12px; }
+.k .ap .ap-card { padding: 24px; background: var(--paper); border: 1px solid var(--divider); border-radius: 16px; }
+.k .ap h2 { font-size: 15px; font-weight: 600; line-height: 22.5px; }
+.k .ap h3 { margin: 0 0 8px; font-size: 13.125px; font-weight: 600; line-height: 18.75px; }
+.k .ap .ap-desc { margin: 4px 0 16px; font-size: 13.125px; line-height: 19.6875px; color: var(--sec); }
+.k .ap .ap-effect { margin: 12px 0 0; min-height: 20px; font-size: 13.125px; line-height: 19.6875px; color: var(--sec); }
+.k .ap-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.k .ap-row h3 { margin: 0; }
+.k .ap-head { margin-bottom: 16px; }
+.k .ap-identity { width: 132px; height: 28px; padding: 0 6px; border: 1px solid var(--divider); border-radius: 8px; background: var(--paper); color: var(--text); font: 12px Inter, system-ui, sans-serif; cursor: pointer; }
+.k .ap-caption { display: block; font-size: 11.25px; line-height: 15px; color: var(--sec); }
+.k .ap-logo { height: 24px; margin-top: 8px; }
+.k .ap-logo .logo { display: block; height: 24px; }
+.k .ap hr { margin: 16px 0; border: 0; border-top: 1px solid var(--divider); }
+
+/* Tarjetas con miniatura. */
+.k .oc { display: flex; flex-wrap: wrap; gap: 16px; }
+.k .oc > button { display: block; width: 136px; align-self: flex-start; padding: 0; border-radius: 12px; text-align: left; color: var(--text); }
+.k .oc.grid { display: grid; gap: 8px; }
+.k .oc.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.k .oc.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.k .oc.grid > button { width: 100%; text-align: center; }
+.k .oc .shot { position: relative; display: block; aspect-ratio: 136 / 84; overflow: hidden; border: 2px solid var(--divider); border-radius: 12px; }
+.k .oc > button.on .shot { border-color: var(--sel); }
+.k .oc .check { position: absolute; top: 4px; right: 4px; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--sel); color: var(--on-brand, #fff); }
+.k .oc .check svg { width: 14px; height: 14px; }
+.k .oc .name { display: block; margin-top: 4px; font-size: 13.125px; line-height: 19.6875px; }
+.k .oc.grid .name { font-size: 11.25px; line-height: 15px; }
+.k .oc.grid > button.on .name { font-weight: 600; }
+.k .oc .desc { display: block; font-size: 11.25px; line-height: 15px; color: var(--sec); }
+.k .oc .dots { display: flex; justify-content: center; gap: 4px; margin: 8px 0 0; }
+.k .oc .dots i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgb(145 158 171 / 80%); }
+
+/* Miniatura de tema, paleta, menú y contraste. */
+.k .pt, .k .split { position: absolute; inset: 0; display: block; }
+.k .split > .pt:last-child { clip-path: inset(0 0 0 50%); }
+.k .pt i { position: absolute; display: block; border-radius: 4px; }
+.k .pt > i:first-child { border-radius: 0; }
+.k .pt i.box { left: 36%; top: 30%; width: 57%; height: 58%; border: 1px solid; }
+.k .pt i.box.lifted { box-shadow: 0 2px 6px rgb(20 26 33 / 28%); }
+
+/* Miniaturas de navegación y de apertura del menú. */
+.k .dt { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--bg); }
+.k .dt.int { flex-direction: row; }
+.k .dt b { display: block; flex-shrink: 0; border-radius: 8px; }
+.k .dt-top { height: 22%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: 6px; background: color-mix(in srgb, var(--sel) 16%, transparent); border-bottom: 1px solid var(--divider); }
+.k .dt .dt-link { width: 16%; height: 5px; background: var(--sel); }
+.k .dt-rail { width: 16%; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; background: color-mix(in srgb, var(--sel) 16%, transparent); border-right: 1px solid var(--divider); }
+.k .dt .dt-icon { width: 7px; height: 7px; border-radius: 4px; background: var(--sel); }
+.k .dt .dt-toggle { width: 12px; height: 12px; margin-bottom: 4px; border: 2px solid var(--sel); background: var(--paper); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sel) 16%, transparent); }
+.k .dt-page { flex: 1; min-height: 0; display: flex; }
+.k .dt-side { width: 26%; display: flex; flex-direction: column; gap: 4px; padding: 6px; background: var(--paper); border-right: 1px solid var(--divider); }
+.k .dt-main { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 6px; }
+.k .dt .dt-bar { height: 4px; background: rgb(145 158 171 / 32%); }
+.k .dt .dt-input { height: 10px; margin-top: auto; border: 1px solid var(--divider); background: var(--paper); }
+.k .dt-peek { position: absolute; top: 0; bottom: 0; left: 16%; width: 36%; display: flex; flex-direction: column; gap: 6px; padding: 6px; background: var(--paper); border-right: 1px solid var(--divider); box-shadow: 4px 0 10px rgb(0 0 0 / 14%); }
+.k .dt-cursor { position: absolute; left: 10%; top: 48%; width: 18px; height: 18px; }
+.k .dt-cursor svg { display: block; width: 18px; height: 18px; }
+
+/* Burbujas. */
+.k .ap-restore { padding: 4px 8px; border-radius: 8px; font-size: 12px; font-weight: 600; line-height: 17.14px; color: var(--sec); }
+.k .ap-restore:disabled { color: rgb(107 122 146 / 80%); cursor: default; }
+.k .ap-bubbles { display: flex; margin: 8px 0 0 -4px; }
+.k .ap-bubbles > button { width: 36px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 50%; }
+.k .ap-bubbles i { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgb(145 158 171 / 60%); }
+.k .ap-bubbles > button.on i { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--sel); }
+.k .ap-bubbles .check svg { display: block; width: 16px; height: 16px; }
+.k .ap-bubble-name { margin-top: 8px; }
+.k .ap-hint { margin-top: 16px; }
+
+/* Vista previa y pie. */
+.k .ap-preview { position: sticky; top: 16px; }
+.k .ap-preview-head { align-items: flex-start; margin-bottom: 8px; }
+.k .ap-preview-head b { display: block; font-size: 13.125px; font-weight: 600; line-height: 18.75px; }
+.k .ap-preview-head small { display: block; font-size: 11.25px; line-height: 15px; color: var(--sec); }
+.k .ap-enlarge { display: inline-flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 8px; font-size: 12px; font-weight: 600; line-height: 17.14px; color: var(--text); }
+.k .ap-preview .k-host { border: 1px solid var(--divider); border-radius: 8px; pointer-events: none; }
+.k .ap-foot { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+.k .ap-foot > span { margin-right: auto; font-size: 13.125px; line-height: 19.6875px; color: var(--sec); }
+.k .ap-cancel, .k .ap-save { height: 40px; padding: 0 20px; border-radius: 8px; font-size: 14px; font-weight: 600; line-height: 20px; }
+.k .ap-cancel { min-width: 120px; border: 1px solid var(--outline); color: var(--text); }
+.k .ap-cancel:disabled { border-color: rgb(107 122 146 / 24%); color: rgb(107 122 146 / 80%); cursor: default; }
+.k .ap-save { min-width: 156px; border: 0; background: var(--brand, #d4009a); color: var(--on-brand, #fff); }
+.k .ap-save:disabled { opacity: 0.48; cursor: default; }
+.k .ap-brand-link { display: inline-block; margin-top: 24px; font-size: 13.125px; line-height: 19.6875px; color: var(--sel); }
+.k .ap-legal { margin-top: 58px; height: 56px; padding: 0 16px; text-align: center; font-size: 11.25px; line-height: 56px; color: var(--sec); }
+
+/* «Ampliar»: el modal de la aplicación en escritorio. */
+.k .ap-layer { position: absolute; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; background: rgb(20 28 37 / 55%); }
+.k .ap-layer > div { width: 1029px; padding: 16px; background: var(--paper); border-radius: 16px; }
+.k .ap-layer .ap-close { display: block; margin: 0 0 8px auto; padding: 4px 8px; border-radius: 8px; font-size: 12px; font-weight: 600; line-height: 17.14px; }
+.k .ap-layer .k-host { width: 922px; margin: 0 auto; border: 1px solid var(--divider); border-radius: 8px; pointer-events: none; }

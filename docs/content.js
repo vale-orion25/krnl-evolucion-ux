@@ -64,7 +64,7 @@ window.SHOWCASE_CONTENT = [
     title: 'Apariencia, cromática y accesibilidad',
     problem: 'Las opciones visuales eran listas desplegables dentro de Preferencias, sin forma de anticipar el efecto.',
     blocks: [live(null, '', {
-      initial: { screen: 'appearance', identity: 'krnl' }, scrollTo: 'Personalización de colores',
+      initial: { screen: 'appearance', identity: 'krnl' },
       hint: 'Cambia entre KRNL y SalfaCorp, prueba las paletas y las burbujas: se reflejan en la vista previa. «Guardar cambios» las aplica; «Cancelar» las descarta.',
     })],
     changes: ['Una sección propia para la apariencia', 'La vista previa muestra el chat tal como quedará', 'Los cambios se aplican solo al guardar'],

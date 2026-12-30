@@ -130,13 +130,13 @@
   const avatar = (cls = '') => el('span', { class: `avatar ${cls}` }, 'A');
   const badge = (n, cls) => el('span', { class: `badge ${cls}` }, n);
 
-  const topbar = (state) =>
+  const topbar = (state, preview) =>
     el('header', { class: 'topbar' },
       logo(scheme(state) === 'dark', state.identity),
       el('nav', {},
         el('span', { class: 'top-link' }, icon('dashboard', 15), 'Dashboard'),
         el('span', { class: `top-link ${state.screen === 'appearance' ? '' : 'on'}` }, icon('chat', 15), 'Chat'),
-        el('span', { class: 'top-link' }, icon('workspace', 15), 'Workspace', badge('5', 'red'))),
+        el('span', { class: 'top-link' }, icon('workspace', 15), 'Workspace', !preview && badge('5', 'red'))),
       el('div', { class: 'top-actions' }, icon('globe', 16), el('b', {}, 'ES'), icon('chevron', 11), icon('bell', 17), icon('gear', 17), el('i'), avatar()));
 
   const PREVIEW_RECENTS = ['Plan de incorporación del equipo', 'Resumen de la reunión semanal', 'Ideas para la campaña de marzo', 'Revisión de la política de datos', 'Preguntas frecuentes de soporte'];
@@ -240,7 +240,7 @@
     }, { 'aria-expanded': 'false' });
     const box = el('div', { class: 'composer' }, veil, menu, area,
       el('div', { class: 'composer-row' }, plus,
-        el('span', { class: 'selector' }, icon('openai'), el('b', {}, 'GPT-4o (demo)'), el('small', {}, '· Modelo'), icon('chevron', 12)),
+        el('span', { class: 'selector' }, icon('openai'), el('b', {}, ctx.preview ? 'GPT-4o' : 'GPT-4o (demo)'), el('small', {}, '· Modelo'), icon('chevron', 12)),
         el('span', { class: 'spacer' }), enhance, btn('Iniciar grabación de voz', 'round', icon('mic', 18)), send));
     box.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape' || menu.hidden) return;
@@ -381,15 +381,18 @@
       aside.addEventListener('focusout', (e) => !aside.contains(e.relatedTarget) && setPeek(false));
       aside.addEventListener('keydown', (e) => e.key === 'Escape' && setPeek(false));
       canvas.classList.toggle('no-top', !top);
-      canvas.replaceChildren(...[top && topbar(state), body].filter(Boolean));
+      canvas.replaceChildren(...[top && topbar(state, options.preview), body].filter(Boolean));
     };
+
+    const [cw, ch] = options.size || [W, H];
+    if (options.size) Object.assign(canvas.style, { width: `${cw}px`, height: `${ch}px` });
 
     const fit = () => {
       const width = host.clientWidth;
       if (!width) return;
-      const scale = width / W;
+      const scale = width / cw;
       canvas.style.transform = `scale(${scale})`;
-      host.style.height = `${H * scale}px`;
+      host.style.height = `${ch * scale}px`;
       if ((options.preview || state.atEnd) && ctx.thread) ctx.thread.scrollTop = ctx.thread.scrollHeight;
     };
     if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(fit)).observe(host);
